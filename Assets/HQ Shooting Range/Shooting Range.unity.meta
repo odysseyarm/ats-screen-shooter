@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 15a2bd2161018674b83ad33ae483c257
+guid: 434ba1090313b0a45beb63a43298c9c5
 timeCreated: 1521915394
 licenseType: Store
 DefaultImporter:
@@ -7,3 +7,10 @@ DefaultImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 115002
+  packageName: HQ Shooting Range
+  packageVersion: 1.2
+  assetPath: Assets/HQ Shooting Range/Shooting Range.unity
+  uploadId: 370228
