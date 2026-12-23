@@ -134,9 +134,9 @@ public class RangeHud : MonoBehaviour
         Mark("ZeroTarget", shooters.ShowZeroTarget);
 
         var status = root.Q<Label>("TrackersStatus");
-        status.text = hub.IsConnected
-            ? "No trackers connected. Turn on a tracker."
-            : "Not connected to Odyssey. Open Odyssey on this computer and calibrate the screen.";
+        status.text = hub.IsConnected ? "No trackers connected. Turn on a tracker."
+            : hub.NeedsCalibration ? "This screen is not calibrated. Calibrate it in Odyssey."
+            : "Not connected to Odyssey. Open Odyssey on this computer.";
         Show("TrackersStatus", shooters.All.Count == 0);
         Show("ZeroHint", shooters.All.Count > 0);
 

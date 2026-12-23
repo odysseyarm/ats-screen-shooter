@@ -12,6 +12,8 @@ using ohc = OdysseyArm.HubClient;
 public class HubConnection : MonoBehaviour
 {
     private const byte ScreenId = 0;
+    private const uint GrpcNotFound = 5;
+    private const uint GrpcFailedPrecondition = 9;
 
     // Bore 6.35 cm above the tracker: Odyssey Desktop's default sight offset.
     private static readonly ohc.uniffi.Vector3f32 SightOffset = new(0f, -0.0635f, 0f);
@@ -26,6 +28,8 @@ public class HubConnection : MonoBehaviour
     public event Action ConnectionChanged;
 
     public bool IsConnected { get; private set; }
+    /// <summary>The hub is reachable, but the screen has no usable calibration.</summary>
+    public bool NeedsCalibration { get; private set; }
 
     private readonly CancellationTokenSource stop = new();
     private ohc.Client client;
@@ -54,13 +58,14 @@ public class HubConnection : MonoBehaviour
         using var session = CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
         var hub = client = new ohc.Client();
         var work = new List<Task>();
+        var needsCalibration = false;
         try
         {
             await hub.Connect();
             var screen = await hub.GetScreenInfoById(ScreenId);
             session.Token.ThrowIfCancellationRequested();
             ScreenLoaded?.Invoke(screen);
-            SetConnected(true);
+            SetStatus(true, false);
 
             var watched = new HashSet<string>();
             work.Add(Read<ohc.uniffi.Event>(hub.SubscribeEvents, Handle, session.Token));
@@ -74,6 +79,8 @@ public class HubConnection : MonoBehaviour
         }
         catch (ohc.uniffi.ClientException e)
         {
+            // Until the session is connected, only the request for the screen can fail this way.
+            needsCalibration = !IsConnected && IsCalibrationMissing(e);
             Debug.Log($"Odyssey hub unavailable, trying again: {Describe(e)}");
         }
         finally
@@ -82,7 +89,7 @@ public class HubConnection : MonoBehaviour
             Release();
             if (!stop.IsCancellationRequested)
             {
-                SetConnected(false);
+                SetStatus(false, needsCalibration);
                 DevicesChanged?.Invoke(Array.Empty<ohc.uniffi.Device>());
             }
             await Drain(work);
@@ -225,12 +232,17 @@ public class HubConnection : MonoBehaviour
         }
     }
 
-    private void SetConnected(bool connected)
+    private void SetStatus(bool connected, bool needsCalibration)
     {
-        if (IsConnected == connected) return;
+        if (IsConnected == connected && NeedsCalibration == needsCalibration) return;
         IsConnected = connected;
+        NeedsCalibration = needsCalibration;
         ConnectionChanged?.Invoke();
     }
+
+    private static bool IsCalibrationMissing(ohc.uniffi.ClientException error) =>
+        error is ohc.uniffi.ClientException.RpcFailure failure
+        && failure.source.Code() is GrpcNotFound or GrpcFailedPrecondition;
 
     private static string Describe(ohc.uniffi.ClientException error) => error switch
     {
