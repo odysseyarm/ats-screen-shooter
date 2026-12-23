@@ -19,6 +19,7 @@ public class HubConnection : MonoBehaviour
     private const float ScreenPollSeconds = 1f;
     private const uint GrpcNotFound = 5;
     private const uint GrpcFailedPrecondition = 9;
+    private const uint GrpcUnimplemented = 12;
 
     // Bore 6.35 cm above the tracker: Odyssey Desktop's default sight offset.
     private static readonly ohc.uniffi.Vector3f32 SightOffset = new(0f, -0.0635f, 0f);
@@ -34,6 +35,7 @@ public class HubConnection : MonoBehaviour
     public event Action<ohc.uniffi.Device, uint> Fired;
     public event Action<ohc.uniffi.Device, ushort> ShotDelayChanged;
     public event Action<ohc.uniffi.Device, bool> ZeroFinished;
+    public event Action<ohc.uniffi.Device, bool> SaveZeroFinished;
     /// <summary>Raised on a change of the connection, the calibrations or the chosen screen.</summary>
     public event Action StatusChanged;
 
@@ -183,13 +185,37 @@ public class HubConnection : MonoBehaviour
         client = null;
     }
 
-    public void Zero(ohc.uniffi.Device device) =>
-        RequestZero(device, hub => hub.Zero(device, SightOffset, ScreenCenter));
+    /// <summary>
+    /// Turns the aim of <paramref name="aimed"/> onto the center of the screen, keeping the sight
+    /// offset. The result arrives as <see cref="ZeroFinished"/>.
+    /// </summary>
+    public void Zero(ohc.uniffi.Device device, ohc.uniffi.TrackingEvent aimed) =>
+        RequestZero(device, async hub =>
+        {
+            try
+            {
+                await hub.Rezero(device, ScreenCenter, aimed);
+            }
+            // Fallback for users of old software. You don't need this in your own game.
+            // Odyssey Desktop 0.7.5 and older have no Rezero, and their Zero replaces the sight offset.
+            catch (ohc.uniffi.ClientException.RpcFailure failure) when (failure.source.Code() == GrpcUnimplemented)
+            {
+                await hub.Zero(device, SightOffset, ScreenCenter);
+            }
+        }, ZeroFailed);
 
     public void ResetZero(ohc.uniffi.Device device) =>
-        RequestZero(device, hub => hub.ResetZero(device));
+        RequestZero(device, hub => hub.ResetZero(device), ZeroFailed);
 
-    private async void RequestZero(ohc.uniffi.Device device, Func<ohc.Client, Task> request)
+    public void SaveZero(ohc.uniffi.Device device) =>
+        RequestZero(device, hub => hub.SaveZero(device), SaveZeroFailed);
+
+    private void ZeroFailed(ohc.uniffi.Device device) => ZeroFinished?.Invoke(device, false);
+
+    private void SaveZeroFailed(ohc.uniffi.Device device) => SaveZeroFinished?.Invoke(device, false);
+
+    private async void RequestZero(
+        ohc.uniffi.Device device, Func<ohc.Client, Task> request, Action<ohc.uniffi.Device> failed)
     {
         if (!IsConnected) return;
         try
@@ -198,8 +224,8 @@ public class HubConnection : MonoBehaviour
         }
         catch (ohc.uniffi.ClientException e)
         {
-            Debug.LogWarning($"Could not zero {device.Name}: {Describe(e)}");
-            if (!stop.IsCancellationRequested) ZeroFinished?.Invoke(device, false);
+            Debug.LogWarning($"Zero request for {device.Name} failed: {Describe(e)}");
+            if (!stop.IsCancellationRequested) failed(device);
         }
     }
 
@@ -257,6 +283,9 @@ public class HubConnection : MonoBehaviour
                 break;
             case ohc.uniffi.DeviceEventKind.ZeroResult zero:
                 ZeroFinished?.Invoke(device, zero.V1);
+                break;
+            case ohc.uniffi.DeviceEventKind.SaveZeroResult saved:
+                SaveZeroFinished?.Invoke(device, saved.V1);
                 break;
         }
     }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using OdysseyArm.HubClient.uniffi;
 using UnityEngine;
@@ -98,6 +99,31 @@ public class RangeMathTests
         float fromCamera = QualificationTarget.TrueSizeDistance(yards * 0.9144f, screenDepth, 0.02f);
 
         Assert.That(fromCamera, Is.EqualTo(expected).Within(1e-4f));
+    }
+
+    [Test]
+    public void A_zero_is_unsaved_until_it_is_undone()
+    {
+        var unsaved = new HashSet<string>();
+
+        RangeHud.ZeroOutcome(unsaved, "tracker", isZero: true, worked: true);
+        RangeHud.ZeroOutcome(unsaved, "tracker", isZero: false, worked: false);
+        RangeHud.ZeroOutcome(unsaved, "tracker", isZero: null, worked: true);
+        Assert.That(unsaved, Does.Contain("tracker"));
+
+        RangeHud.ZeroOutcome(unsaved, "tracker", isZero: false, worked: true);
+        Assert.That(unsaved, Is.Empty);
+    }
+
+    [TestCase("Left", 0x5211, "Left")]
+    [TestCase("", 0x5211, "ATS Lite1 · ABCD")]
+    [TestCase("   ", 0x5210, "ATS Lite · ABCD")]
+    [TestCase("", null, "Unknown · ABCD")]
+    public void A_tracker_without_a_name_is_labelled_as_in_Odyssey_Desktop(string name, int? productId, string expected)
+    {
+        var address = new byte[] { 0, 1, 2, 3, 0xab, 0xcd };
+
+        Assert.That(RangeHud.TrackerName(name, (ushort?)productId, address), Is.EqualTo(expected));
     }
 
     [TestCase(5000u, (ushort)3, 2000u)]

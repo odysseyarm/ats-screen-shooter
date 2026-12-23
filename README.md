@@ -19,9 +19,11 @@ Unity -batchmode -nographics -quit -projectPath . -buildWindows64Player Builds/A
 Unity -batchmode -nographics -runTests -projectPath . -testResults results.xml -testPlatform EditMode
 ```
 
-### Linux Editor graphics API
+### Linux graphics API
 
 As of Unity 6000.7.1f1, the Linux Editor leaks memory on Vulkan. Start it with `-force-glcore` to use OpenGL instead. In Unity Hub, add this to the command line arguments of the project.
+
+Linux builds of the game try OpenGL before Vulkan, because a Vulkan build quit by itself on a Linux desktop.
 
 ### Visual Studio Project Management
 ```bash
@@ -73,6 +75,10 @@ In True size, a tracer starts below and behind the sights, taken from the `AimPo
 ### True size
 
 The scene is drawn as seen through the real screen from the player's eye, taken to be 0.6 m behind the sights on the sight line. A target at 7 yd has the size of a real one at 7 yd from the sights. A qualification target nearer than the screen is held just behind it. Turning the gun to aim elsewhere leaves the view still. The view rests while the eye stays within 4 cm per meter to the screen, then glides after it. It moves only while the aim is on the screen or within half a screen of it, returns to the center 5 seconds after the aim leaves, and holds still in the middle for two or more trackers. The screen must be calibrated in Odyssey. With Odyssey Desktop 0.7.5 or older, the view and the tracers follow the tracker's own direction and ignore its zero.
+
+### Zeroing
+
+Zero moves a tracker's aim to the center of the screen and keeps its sight offset. A zero is lost when Odyssey Desktop closes unless it is saved with Save zero. Undo zero returns to the saved zero. With Odyssey Desktop 0.7.5 or older, Zero replaces the sight offset with the default one, and Undo zero removes the zero until Odyssey Desktop restarts.
 
 ### Screens
 

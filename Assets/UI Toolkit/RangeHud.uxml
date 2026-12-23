@@ -3,8 +3,11 @@
     <Style src="RangeHud.uss" />
     <ui:VisualElement name="Hud" class="hud" picking-mode="Ignore">
         <ui:VisualElement class="oa-panel trackers">
-            <ui:Label text="TRACKERS" class="eyebrow" />
-            <ui:Label name="TrackersStatus" class="muted" />
+            <ui:VisualElement class="connection">
+                <ui:VisualElement name="ConnectionDot" class="dot" />
+                <ui:Label name="ConnectionStatus" class="connection-text" />
+            </ui:VisualElement>
+            <ui:Label name="NoTrackers" text="No trackers connected. Turn on a tracker." class="muted empty" />
             <ui:VisualElement name="Trackers" />
             <ui:Label name="ZeroHint" text="To zero, aim at the center of the screen, then select Zero." class="muted hint" />
         </ui:VisualElement>

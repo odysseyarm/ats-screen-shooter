@@ -96,6 +96,9 @@ public class Shooter
 
     private static bool IsNear(float aim) => aim >= -ViewMargin && aim <= 1f + ViewMargin;
 
+    /// <summary>The update it is aimed by, or null while it is not aimed at this screen.</summary>
+    public ohc.uniffi.TrackingEvent Latest => latest;
+
     /// <summary>The shot it would fire right now.</summary>
     public Shot? ShotNow => latest is { } now ? ToShot(now, screen) : null;
 

@@ -32,10 +32,12 @@ public class RangeHud : MonoBehaviour
     [SerializeField] private QualificationTarget qualification;
 
     private readonly Dictionary<string, (string text, float until)> zeroResults = new();
-    // Trackers whose last request from here was a zero, which Odyssey Desktop has not saved.
-    private readonly HashSet<string> unsavedZeros = new();
+    // Trackers with a zero that this game set and Odyssey has not saved. Static so that it survives switching ranges.
+    private static readonly HashSet<string> unsavedZeros = new();
+    // The request a result is still due for: true for Zero, false for Undo zero.
+    private readonly Dictionary<string, bool> zeroRequests = new();
     private readonly List<(InputAction action, Action<InputAction.CallbackContext> run)> keys = new();
-    private readonly List<(Shooter shooter, Label status, Button zero)> rows = new();
+    private readonly List<(Shooter shooter, Label status, Button zero, Button save)> rows = new();
     private AppControls controls;
     private VisualElement root;
     private bool isQuitting;
@@ -78,7 +80,9 @@ public class RangeHud : MonoBehaviour
         }
 
         hub.StatusChanged += RenderScreens;
+        hub.StatusChanged += ForgetUnsavedZeros;
         hub.ZeroFinished += ShowZeroResult;
+        hub.SaveZeroFinished += ShowSaveResult;
         shooters.Changed += RenderTrackers;
         RenderTrackers();
         RenderScreens();
@@ -87,7 +91,9 @@ public class RangeHud : MonoBehaviour
     private void OnDisable()
     {
         hub.StatusChanged -= RenderScreens;
+        hub.StatusChanged -= ForgetUnsavedZeros;
         hub.ZeroFinished -= ShowZeroResult;
+        hub.SaveZeroFinished -= ShowSaveResult;
         shooters.Changed -= RenderTrackers;
         foreach (var (action, run) in keys)
         {
@@ -100,10 +106,11 @@ public class RangeHud : MonoBehaviour
 
     private void Update()
     {
-        foreach (var (shooter, status, zero) in rows)
+        foreach (var (shooter, status, zero, save) in rows)
         {
             status.text = Status(shooter);
             zero.SetEnabled(shooter.IsTracked);
+            save.SetEnabled(unsavedZeros.Contains(HubConnection.Id(shooter.Device)));
         }
         // It needs the distance of a tracker, and True size already does what it does.
         if (IsOutdoor) root.Q("MatchDistance").SetEnabled(!view.TrueSize && shooters.Viewer != null);
@@ -149,12 +156,13 @@ public class RangeHud : MonoBehaviour
         Mark("Crosshairs", shooters.ShowCrosshairs);
         Mark("ZeroTarget", shooters.ShowZeroTarget);
 
-        var status = root.Q<Label>("TrackersStatus");
         var uncalibrated = hub.RequestedScreen is { } id ? ScreenName(id) : "This screen";
-        status.text = !hub.IsConnected ? "Not connected to Odyssey. Open Odyssey on this computer."
+        root.Q<Label>("ConnectionStatus").text =
+            !hub.IsConnected ? "Not connected to Odyssey. Open Odyssey on this computer."
             : hub.NeedsCalibration ? $"{uncalibrated} is not calibrated. Calibrate it in Odyssey."
-            : "No trackers connected. Turn on a tracker.";
-        Show("TrackersStatus", shooters.All.Count == 0 || hub.NeedsCalibration);
+            : "Connected to Odyssey";
+        root.Q("ConnectionDot").EnableInClassList("is-warning", !hub.IsConnected || hub.NeedsCalibration);
+        Show("NoTrackers", hub.IsConnected && shooters.All.Count == 0);
         Show("ZeroHint", shooters.All.Count > 0);
 
         if (!IsOutdoor) return;
@@ -208,37 +216,50 @@ public class RangeHud : MonoBehaviour
         var list = root.Q("Trackers");
         list.Clear();
         rows.Clear();
-        foreach (var shooter in shooters.All.OrderBy(s => s.Slot))
-        {
-            var row = TrackerRow(shooter, out var status, out var zero);
-            list.Add(row);
-            rows.Add((shooter, status, zero));
-        }
+        foreach (var shooter in shooters.All.OrderBy(s => s.Slot)) list.Add(TrackerRow(shooter));
         Render();
     }
 
-    private VisualElement TrackerRow(Shooter shooter, out Label status, out Button zero)
+    private VisualElement TrackerRow(Shooter shooter)
     {
         var number = Text($"{shooter.Slot + 1}", "tracker-number");
         number.style.backgroundColor = shooter.Color;
-        var header = Row("tracker-header", number, Text(shooter.Device.Name, "tracker-name"));
-        status = Text(Status(shooter), "tracker-status");
+        var name = TrackerName(shooter.Device.Name, shooter.Device.ProductId, shooter.Device.Uuid);
+        var header = Row("tracker-header", number, Text(name, "tracker-name"));
+        var status = Text(Status(shooter), "tracker-status");
 
         string id = HubConnection.Id(shooter.Device);
         // The hub zeroes against whatever screen the tracker is aimed at.
-        zero = new Button(() =>
+        var zero = new Button(() =>
         {
             if (!shooter.IsTracked) return;
-            unsavedZeros.Add(id);
-            hub.Zero(shooter.Device);
+            zeroRequests[id] = true;
+            hub.Zero(shooter.Device, shooter.Latest);
         }) { text = "Zero" };
         zero.SetEnabled(shooter.IsTracked);
-        var reset = new Button(() =>
+        var save = new Button(() => hub.SaveZero(shooter.Device)) { text = "Save zero" };
+        save.SetEnabled(unsavedZeros.Contains(id));
+        var undo = new Button(() =>
         {
-            unsavedZeros.Remove(id);
+            zeroRequests[id] = false;
             hub.ResetZero(shooter.Device);
         }) { text = "Undo zero" };
-        return Row("tracker", header, status, Row("tracker-buttons", zero, reset));
+        rows.Add((shooter, status, zero, save));
+        return Row("tracker", header, status, Row("tracker-buttons", zero, save, undo));
+    }
+
+    /// <summary>The name of a tracker, or what Odyssey Desktop calls one without a name.</summary>
+    public static string TrackerName(string name, ushort? productId, byte[] address)
+    {
+        if (!string.IsNullOrWhiteSpace(name)) return name;
+        string product = productId switch
+        {
+            0x520F => "ATS VM",
+            0x5210 => "ATS Lite",
+            0x5211 => "ATS Lite1",
+            _ => "Unknown",
+        };
+        return $"{product} · {address[4]:X2}{address[5]:X2}";
     }
 
     private string Status(Shooter shooter)
@@ -252,11 +273,40 @@ public class RangeHud : MonoBehaviour
     private void ShowZeroResult(ohc.uniffi.Device device, bool worked)
     {
         string id = HubConnection.Id(device);
-        string text = !worked ? "Zero failed. Aim at the screen and try again."
-            : unsavedZeros.Contains(id) ? "Zero updated. To keep it, save it in Odyssey Desktop."
-            : "Zero updated";
-        zeroResults[id] = (text, Time.unscaledTime + ZeroResultSeconds);
+        bool? isZero = zeroRequests.Remove(id, out var requested) ? requested : null;
+        Report(id, ZeroOutcome(unsavedZeros, id, isZero, worked));
     }
+
+    /// <summary>
+    /// Records in <paramref name="unsaved"/> the end of a zero request and words it for the player.
+    /// <paramref name="isZero"/> is true for Zero, false for Undo zero, and null when this game asked
+    /// for neither.
+    /// </summary>
+    public static string ZeroOutcome(ISet<string> unsaved, string id, bool? isZero, bool worked)
+    {
+        if (!worked) return "Zero failed. Aim at the screen and try again.";
+        if (isZero == false) unsaved.Remove(id);
+        if (isZero != true) return "Zero updated";
+        unsaved.Add(id);
+        return "Zero updated. To keep it, select Save zero.";
+    }
+
+    private void ShowSaveResult(ohc.uniffi.Device device, bool worked)
+    {
+        string id = HubConnection.Id(device);
+        if (worked) unsavedZeros.Remove(id);
+        Report(id, worked ? "Zero saved." : "Couldn't save the zero. Select Save zero to try again.");
+    }
+
+    // Odyssey Desktop drops a zero that is not saved when it closes.
+    private void ForgetUnsavedZeros()
+    {
+        if (hub.IsConnected) return;
+        unsavedZeros.Clear();
+        zeroRequests.Clear();
+    }
+
+    private void Report(string id, string text) => zeroResults[id] = (text, Time.unscaledTime + ZeroResultSeconds);
 
     private static VisualElement Row(string style, params VisualElement[] children)
     {

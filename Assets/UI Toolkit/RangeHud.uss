@@ -15,13 +15,29 @@
     padding: 16px;
 }
 
-.eyebrow {
-    -unity-font: url("../Fonts/Inter-SemiBold.ttf");
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--oa-fg-muted);
-    margin: 0 0 4px 0;
+.connection {
+    flex-direction: row;
+}
+
+/* As wide as a tracker number with its margin, so that the text lines up with the tracker names. */
+.dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    margin: 4px 15px 0 5px;
+    border-radius: 5px;
+    background-color: var(--oa-success);
+}
+
+.dot.is-warning {
+    background-color: var(--oa-warning);
+}
+
+.connection-text {
+    flex-shrink: 1;
+    white-space: normal;
     padding: 0;
+    margin: 0;
 }
 
 .muted {
@@ -34,6 +50,10 @@
 .hint {
     font-size: 12px;
     margin-top: 14px;
+}
+
+.empty {
+    margin-top: 10px;
 }
 
 .tracker {
