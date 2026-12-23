@@ -1,0 +1,91 @@
+/* Odyssey Arm brand for UI Toolkit. Values are copied from odyssey's
+   docs/design/tokens.css (dark theme); docs/design/README.md explains them.
+   Change a value there first, then here. */
+:root {
+    --oa-canvas: #272525;
+    --oa-canvas-backing: rgba(39, 37, 37, 0.94);
+    --oa-surface: #2f2c2c;
+    --oa-surface-hover: #3a3636;
+    --oa-line: #45403f;
+    --oa-line-strong: #5f5957;
+    --oa-fg: #e5e0df;
+    --oa-fg-strong: #ffffff;
+    --oa-fg-muted: #b5b0af;
+    --oa-accent: #ffa44f;
+    --oa-accent-strong: #ffb36b;
+    --oa-on-accent: #111111;
+    --oa-success: #2ea043;
+    --oa-warning: #fbbf24;
+    --oa-danger: #c4302b;
+
+    -unity-font: url("../Fonts/Inter-Regular.ttf");
+    color: var(--oa-fg);
+    font-size: 14px;
+}
+
+.oa-panel {
+    background-color: var(--oa-canvas-backing);
+    border-color: var(--oa-line);
+    border-width: 1px;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.oa-row {
+    flex-direction: row;
+    align-items: center;
+    margin: 2px 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.oa-key {
+    color: var(--oa-fg-muted);
+    -unity-font: url("../Fonts/Inter-SemiBold.ttf");
+    font-size: 12px;
+    min-width: 36px;
+}
+
+.unity-button {
+    -unity-font: url("../Fonts/Inter-SemiBold.ttf");
+    color: var(--oa-fg-strong);
+    background-color: rgba(0, 0, 0, 0);
+    border-color: var(--oa-line-strong);
+    border-width: 1px;
+    border-radius: 16px;
+    padding: 6px 14px;
+    margin: 2px 4px;
+    transition-property: background-color, border-color;
+    transition-duration: 0.15s;
+}
+
+.unity-button:hover {
+    background-color: var(--oa-surface-hover);
+}
+
+.unity-button:focus {
+    border-color: var(--oa-accent);
+}
+
+.oa-button-primary {
+    color: var(--oa-on-accent);
+    background-color: var(--oa-accent);
+    border-color: var(--oa-accent);
+}
+
+.oa-button-primary:hover {
+    background-color: var(--oa-accent-strong);
+    border-color: var(--oa-accent-strong);
+}
+
+.unity-list-view {
+    margin-top: 8px;
+    border-top-width: 1px;
+    border-color: var(--oa-line);
+    padding-top: 6px;
+}
+
+.unity-collection-view__item--selected {
+    background-color: var(--oa-surface-hover);
+}

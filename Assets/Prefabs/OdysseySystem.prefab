@@ -26,6 +26,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2597011130713383899}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
@@ -56,6 +57,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -126,6 +128,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2793482851720035256}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -237,6 +240,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4592099756269435838}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0.75219}
   m_LocalScale: {x: 0, y: 0, z: 0}
@@ -268,6 +272,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -341,7 +346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b59300b82036d8438a2681e7cd004ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DrawGizmo: 1
+  <Size>k__BackingField: {x: 1.756, y: 0.988}
 --- !u!1 &6230522171377161476
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,6 +359,7 @@ GameObject:
   - component: {fileID: 3453619606136984055}
   - component: {fileID: 3346510236571467050}
   - component: {fileID: 2514901884579747186}
+  - component: {fileID: 5351622662369268623}
   m_Layer: 0
   m_Name: ScreenShootingSystem
   m_TagString: Untagged
@@ -388,7 +394,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a32f91104de42448a80e48901bf6e01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  screenGUI: {fileID: 0}
 --- !u!114 &3346510236571467050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -401,8 +406,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74aa0d10c3cb31d45aff5d71dd37355a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BulletHole: {fileID: 7131599946432850693, guid: 4e9e7a37cae54fa42955e9b83b05e39e,
-    type: 3}
+  shooters: {fileID: 2514901884579747186}
+  tracers: {fileID: 5351622662369268623}
+  bulletHole: {fileID: 7131599946432850693, guid: 4e9e7a37cae54fa42955e9b83b05e39e, type: 3}
+  reactiveTargetScale: 2.5
 --- !u!114 &2514901884579747186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -415,21 +422,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd662f04cffa2334895e3f834a223e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectionPlane: {fileID: 4762052548003142595}
-  reset: {fileID: 3372394240554474422, guid: 1ffbebe7510d0a34e929befa398e7afe, type: 3}
-  togglech: {fileID: -5338231330115493805, guid: 1ffbebe7510d0a34e929befa398e7afe,
-    type: 3}
-  togglezerotarget: {fileID: 2705692734531758517, guid: 1ffbebe7510d0a34e929befa398e7afe,
-    type: 3}
+  hub: {fileID: 3453619606136984055}
+  window: {fileID: 4762052548003142595}
   crosshairCanvas: {fileID: 8114284468410231176}
   zeroTargetCanvas: {fileID: 2276425700735725658}
-  crosshairTextures:
-  - {fileID: 2800000, guid: 23d8365622846174180047cb30e19752, type: 3}
-  - {fileID: 2800000, guid: 4ee7bd23e27f6644aa8ac44690dc85dc, type: 3}
-  - {fileID: 2800000, guid: 7d8ef92813857224d8ae253d16f05e8b, type: 3}
-  - {fileID: 2800000, guid: 61cb3355e71b48744b3e65c242adcf9b, type: 3}
-  - {fileID: 2800000, guid: 1962ae29df98a2c48aa43e9a78f57fde, type: 3}
-  - {fileID: 2800000, guid: e152e10bc66efcc42ac92c5027d16e15, type: 3}
+  crosshairSprite: {fileID: 21300000, guid: 5d3b2aa6a22d2d2e5b6f2d813dacaa49, type: 3}
+  colors:
+  - {r: 1, g: 0.27058825, b: 0.22745098, a: 1}
+  - {r: 0.22745098, g: 0.65882355, b: 1, a: 1}
+  - {r: 1, g: 0.8392157, b: 0.039215688, a: 1}
+  - {r: 0.19607843, g: 0.84313726, b: 0.29411766, a: 1}
+  - {r: 1, g: 0.62352943, b: 0.039215688, a: 1}
+  - {r: 0.78039217, g: 0.78039217, b: 0.8, a: 1}
+--- !u!114 &5351622662369268623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6230522171377161476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a66165038baff0205b1c8fd38344d5b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tracers
+  view: {fileID: 0}
+  shellMaterial: {fileID: 2100000, guid: 7ac1bab161d4aad8296f5d0b894312fe, type: 2}
+  coreMaterial: {fileID: 2100000, guid: aaf6cfc6e40e7b34496ff2566b7abd64, type: 2}
+  shellGlow: 1.5
+  coreGlow: 30
 --- !u!1 &8240180332642255003
 GameObject:
   m_ObjectHideFlags: 0
@@ -455,6 +476,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8240180332642255003}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -516,7 +538,6 @@ GameObject:
   - component: {fileID: 1344322881634903196}
   - component: {fileID: 5505241728799591518}
   - component: {fileID: 161897149207583622}
-  - component: {fileID: 924758308434737200}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -642,7 +663,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -650,6 +670,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!114 &161897149207583622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -662,19 +683,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c0bba6e90198a94a8c78e66ef068ccf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ProjectionScreen: {fileID: 4762052548003142595}
-  ClampNearPlane: 1
-  DrawGizmos: 1
---- !u!114 &924758308434737200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8474646220431128431}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ab8ea6f349bedb46be6025889a7b359, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Tracker: {fileID: 2514901884579747186}
+  shooters: {fileID: 2514901884579747186}
+  clipAtWindow: 1
+  <Window>k__BackingField: {fileID: 4762052548003142595}

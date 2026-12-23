@@ -1,0 +1,188 @@
+/* Layout and states of the range controls. Colors come from OdysseyBrand.uss. */
+.hud {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    padding: 24px;
+    justify-content: space-between;
+}
+
+.trackers {
+    align-self: flex-start;
+    width: 340px;
+    padding: 16px;
+}
+
+.eyebrow {
+    -unity-font: url("../Fonts/Inter-SemiBold.ttf");
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--oa-fg-muted);
+    margin: 0 0 4px 0;
+    padding: 0;
+}
+
+.muted {
+    color: var(--oa-fg-muted);
+    white-space: normal;
+    padding: 0;
+    margin: 0;
+}
+
+.hint {
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+.tracker {
+    margin-top: 12px;
+}
+
+.tracker-header {
+    flex-direction: row;
+    align-items: center;
+}
+
+.tracker-number {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin: 0 10px 0 0;
+    padding: 0;
+    border-radius: 10px;
+    -unity-font: url("../Fonts/Inter-SemiBold.ttf");
+    -unity-text-align: middle-center;
+    font-size: 12px;
+    color: var(--oa-on-accent);
+}
+
+.tracker-name {
+    -unity-font: url("../Fonts/Inter-SemiBold.ttf");
+    color: var(--oa-fg-strong);
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0;
+    margin: 0;
+}
+
+.tracker-status {
+    font-size: 12px;
+    color: var(--oa-fg-muted);
+    margin: 2px 0 6px 30px;
+    padding: 0;
+}
+
+.tracker-buttons {
+    flex-direction: row;
+    margin-left: 26px;
+}
+
+.bars {
+    align-items: center;
+}
+
+.bar {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px;
+    margin-top: 12px;
+}
+
+.group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.segments {
+    flex-direction: row;
+    padding: 2px;
+    border-radius: 18px;
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.divider {
+    width: 1px;
+    height: 24px;
+    margin: 0 10px;
+    background-color: var(--oa-line-strong);
+}
+
+.unity-button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.unity-button > .unity-label {
+    padding: 0;
+    margin: 0;
+}
+
+.bar .unity-button {
+    border-color: rgba(0, 0, 0, 0);
+    color: var(--oa-fg);
+    margin: 0 1px;
+}
+
+.bar .unity-button:focus,
+.dialog .unity-button:focus,
+.tracker .unity-button:focus {
+    border-color: var(--oa-accent);
+}
+
+.unity-button > .key {
+    font-size: 11px;
+    color: var(--oa-fg-muted);
+    margin-left: 8px;
+}
+
+.bar .is-on {
+    background-color: #3d2510;
+    color: var(--oa-accent);
+}
+
+.bar .is-on > .key {
+    color: var(--oa-accent);
+}
+
+.backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dialog {
+    width: 360px;
+    padding: 24px;
+    background-color: var(--oa-surface);
+}
+
+.title {
+    -unity-font: url("../Fonts/Inter-SemiBold.ttf");
+    font-size: 20px;
+    color: var(--oa-fg-strong);
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.dialog-buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.oa-button-primary > .key {
+    color: var(--oa-on-accent);
+}
+
+.is-hidden {
+    display: none;
+}

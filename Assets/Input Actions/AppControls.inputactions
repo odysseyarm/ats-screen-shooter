@@ -3,92 +3,20 @@
     "name": "AppControls",
     "maps": [
         {
-            "name": "Player",
+            "name": "Range",
             "id": "7ea184c8-9df1-4a69-b5af-4738fa76bd08",
             "actions": [
                 {
-                    "name": "Move",
-                    "type": "Value",
-                    "id": "5f0ab4a1-54db-4b88-be27-cb871d15260e",
-                    "expectedControlType": "Vector2",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true
-                },
-                {
-                    "name": "Look",
-                    "type": "Value",
-                    "id": "19fb95ee-ed21-4585-b57f-0a3c198a4ea7",
-                    "expectedControlType": "Vector2",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true
-                },
-                {
-                    "name": "Attack",
+                    "name": "ToggleControls",
                     "type": "Button",
-                    "id": "e6468800-ca84-43df-b745-7547284e93d8",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Interact",
-                    "type": "Button",
-                    "id": "0c83011e-5021-42f4-b799-fea7d06ad2e1",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "Hold",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Crouch",
-                    "type": "Button",
-                    "id": "4d0aeaef-76ee-4dce-a945-b2e9b43d5a26",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Jump",
-                    "type": "Button",
-                    "id": "72609cc5-e994-4a92-8175-2f6889622ef9",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Previous",
-                    "type": "Button",
-                    "id": "a4a6252f-017f-4183-ae3f-1e37e22cf57e",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Next",
-                    "type": "Button",
-                    "id": "47e7bb84-4d38-4fbf-bd6a-9255efcd1e87",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Sprint",
-                    "type": "Button",
-                    "id": "c4bfc5ac-b573-4eee-9732-8c28f0551b63",
+                    "id": "2a3add5e-f708-4f28-88ce-44aa8bb158f5",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Reset",
+                    "name": "ClearHoles",
                     "type": "Button",
                     "id": "36ed2d20-c53b-468e-9e4b-08994b2b144e",
                     "expectedControlType": "",
@@ -97,7 +25,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "ToggleCrosshair",
+                    "name": "ToggleCrosshairs",
                     "type": "Button",
                     "id": "d21933ff-507b-4380-9f2b-6c0e1b722494",
                     "expectedControlType": "",
@@ -115,7 +43,52 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "ToggleDarkMode",
+                    "name": "FireTestShot",
+                    "type": "Button",
+                    "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleTrueSize",
+                    "type": "Button",
+                    "id": "fbf4744a-3ce2-4aea-8f99-403219b44f77",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SwitchRange",
+                    "type": "Button",
+                    "id": "3c9add5e-f708-4f28-88ce-44aa8bb158f6",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleQuitDialog",
+                    "type": "Button",
+                    "id": "8704d692-c4d1-4a57-8c4d-a5e985631d5f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ConfirmQuit",
+                    "type": "Button",
+                    "id": "8dfce19b-85d8-4ef3-8ba3-0c6d0365fa25",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleNight",
                     "type": "Button",
                     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
                     "expectedControlType": "",
@@ -124,9 +97,45 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "DebugShot",
+                    "name": "ToggleTargets",
                     "type": "Button",
-                    "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+                    "id": "bc3f54a0-34aa-4f58-ad28-0933120a1b29",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SetDistance3Yards",
+                    "type": "Button",
+                    "id": "c1d2e3f4-5678-90ab-cdef-123456789012",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SetDistance7Yards",
+                    "type": "Button",
+                    "id": "d2e3f4a5-6789-01bc-def2-234567890123",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SetDistance15Yards",
+                    "type": "Button",
+                    "id": "e3f4a5b6-7890-12cd-ef34-345678901234",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleMatchDistance",
+                    "type": "Button",
+                    "id": "a5b6c7d8-e9f0-1234-5678-90abcdef1234",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -136,12 +145,23 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "89e71ea6-9cf3-4548-b168-0dfbc2e9e582",
-                    "path": "<Gamepad>/leftStick",
+                    "id": "bf5edd03-f494-44c3-a442-42a12f699d46",
+                    "path": "<Keyboard>/f1",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Move",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToggleControls",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "60db7e18-7464-4842-8159-bb32b4101b3c",
+                    "path": "<Keyboard>/f2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ClearHoles",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -152,7 +172,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "ToggleCrosshair",
+                    "action": "ToggleCrosshairs",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -169,408 +189,166 @@
                 },
                 {
                     "name": "",
-                    "id": "f6f6f6f6-f6f6-f6f6-f6f6-f6f6f6f6f6f6",
-                    "path": "<Keyboard>/f6",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "ToggleDarkMode",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "d7e8f9a0-b1c2-d3e4-f5a6-b7c8d9e0f1a2",
                     "path": "<Keyboard>/period",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "DebugShot",
+                    "action": "FireTestShot",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "WASD",
-                    "id": "25e87e2a-233d-4120-86a1-e92442a25f29",
-                    "path": "Dpad",
+                    "name": "",
+                    "id": "48660eec-ebbd-47af-b239-d9b35e047826",
+                    "path": "<Keyboard>/t",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Move",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "up",
-                    "id": "d7d9fbdd-3b91-4daf-a222-67ab82c24ed7",
-                    "path": "<Keyboard>/w",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "up",
-                    "id": "dc5119d1-373f-4982-a1fb-a750750f02e0",
-                    "path": "<Keyboard>/upArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "down",
-                    "id": "b9849d3e-bb22-4b0b-b055-f967824365a2",
-                    "path": "<Keyboard>/s",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "down",
-                    "id": "0d86d334-f0b8-434a-9b58-068d8dd71794",
-                    "path": "<Keyboard>/downArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "left",
-                    "id": "f37e5612-bd2c-4ec0-9d68-88410c68f513",
-                    "path": "<Keyboard>/a",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "left",
-                    "id": "c68a9e4a-9c09-49b2-b60a-433ef3304b21",
-                    "path": "<Keyboard>/leftArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "right",
-                    "id": "de6f5ad0-b579-4daa-8a33-b8d6ea791170",
-                    "path": "<Keyboard>/d",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "right",
-                    "id": "98ae9822-f662-4ee3-96db-553a86bbb514",
-                    "path": "<Keyboard>/rightArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "",
-                    "id": "e959d494-2831-4f7e-9aac-8830361a8b14",
-                    "path": "<XRController>/{Primary2DAxis}",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "XR",
-                    "action": "Move",
+                    "action": "ToggleTrueSize",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "3f2c7484-0e7b-4f9f-aa86-641bb1c372a3",
-                    "path": "<Joystick>/stick",
+                    "id": "cf5edd03-f494-44c3-a442-42a12f699d47",
+                    "path": "<Keyboard>/f5",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Joystick",
-                    "action": "Move",
+                    "groups": "Keyboard&Mouse",
+                    "action": "SwitchRange",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "0fbe6363-71d1-427b-a283-fe7e7a40df8d",
-                    "path": "<Gamepad>/rightStick",
+                    "id": "836ae5ba-c42d-4903-a77d-0d3ef85cf335",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Look",
+                    "groups": "",
+                    "action": "ToggleQuitDialog",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "7ec7ec1d-3f91-456f-87c3-a1a3bdeb546a",
-                    "path": "<Pointer>/delta",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse;Touch",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b1739c80-1269-4733-8471-e7023fff84a4",
-                    "path": "<Joystick>/{Hatswitch}",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Joystick",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "9c9b1b6c-1804-4ab9-8806-580bc4046e74",
-                    "path": "<Gamepad>/buttonWest",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Attack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7f2e5082-dc42-46fb-95f8-00f83177fb45",
-                    "path": "<Mouse>/leftButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Attack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "5cd648e0-13dd-448a-8849-451e2b98cfd9",
-                    "path": "<Touchscreen>/primaryTouch/tap",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Touch",
-                    "action": "Attack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "6fea98fa-3425-4434-9e03-922d1e4d833e",
-                    "path": "<Joystick>/trigger",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Joystick",
-                    "action": "Attack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7d3e5877-8210-4f9f-be6b-e91206342ac3",
-                    "path": "<XRController>/{PrimaryAction}",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "XR",
-                    "action": "Attack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "537bbe10-94de-4327-ba39-670bea054875",
+                    "id": "59f78304-ca91-472b-a5d5-2f012eb05fe8",
                     "path": "<Keyboard>/enter",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Attack",
+                    "groups": "",
+                    "action": "ConfirmQuit",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "8e3a70ce-e0e9-4a3d-9520-043f2ead4bba",
-                    "path": "<Keyboard>/2",
+                    "id": "81e037b8-4453-4aeb-9b1b-4f0060352691",
+                    "path": "<Keyboard>/numpadEnter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ConfirmQuit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f6f6f6f6-f6f6-f6f6-f6f6-f6f6f6f6f6f6",
+                    "path": "<Keyboard>/f6",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Next",
+                    "action": "ToggleNight",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "ff6ce445-f76f-4e4a-98dc-415cab971322",
-                    "path": "<Gamepad>/dpad/right",
+                    "id": "67e2f9d0-9f32-4e11-bfd7-0eb0ac178328",
+                    "path": "<Keyboard>/x",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Next",
+                    "groups": "",
+                    "action": "ToggleTargets",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "ec6ea2c3-0b2a-445d-9bf7-78370c008448",
-                    "path": "<Keyboard>/leftShift",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Sprint",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "ff5f5d90-7bfd-47cd-a216-ec6a2068c881",
-                    "path": "<Gamepad>/leftStickPress",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Sprint",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "d89731f0-7b48-4622-886e-921b9f6ef1eb",
-                    "path": "<XRController>/trigger",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "XR",
-                    "action": "Sprint",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "c83374f2-69c8-4bf4-8f97-d9d953ebd7de",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b347f3fd-655a-44d1-9beb-1ea8ac35d726",
-                    "path": "<Gamepad>/buttonSouth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "81995b87-0c53-45ae-8093-2bc88b2fe059",
-                    "path": "<XRController>/secondaryButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "XR",
-                    "action": "Jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "62a00346-b9a7-4fa6-a2b3-4b7b8441e34f",
+                    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567890",
                     "path": "<Keyboard>/1",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Previous",
+                    "action": "SetDistance3Yards",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "055b6c96-6aeb-412d-894a-b334de309032",
-                    "path": "<Gamepad>/dpad/left",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Previous",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "4c8d97cf-5d98-4e1a-987d-47cbe581c756",
-                    "path": "<Keyboard>/e",
+                    "id": "f2a3b4c5-d6e7-8901-bcde-f23456789012",
+                    "path": "<Keyboard>/numpad1",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Interact",
+                    "action": "SetDistance3Yards",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "d3f77725-fcf8-4c1a-ae91-cc45c08397bc",
-                    "path": "<Gamepad>/buttonNorth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Interact",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "ce2ed35c-847e-44f8-8303-82aab88c726a",
-                    "path": "<Gamepad>/buttonEast",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Crouch",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a429704b-1c15-4ea6-b460-0aef2eed1988",
-                    "path": "<Keyboard>/c",
+                    "id": "f3a4b5c6-d7e8-9012-cdef-345678901234",
+                    "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Crouch",
+                    "action": "SetDistance7Yards",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "60db7e18-7464-4842-8159-bb32b4101b3c",
-                    "path": "<Keyboard>/f2",
+                    "id": "f4a5b6c7-d8e9-0123-def0-456789012345",
+                    "path": "<Keyboard>/numpad2",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Reset",
+                    "action": "SetDistance7Yards",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f5a6b7c8-d9e0-1234-ef01-567890123456",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "SetDistance15Yards",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f6a7b8c9-d0e1-2345-f012-678901234567",
+                    "path": "<Keyboard>/numpad3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "SetDistance15Yards",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b9c8d0e1-f2a3-4567-89ab-cdef01234567",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToggleMatchDistance",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -666,69 +444,6 @@
                     "type": "PassThrough",
                     "id": "397bf98e-6a03-41ca-90ce-9e89af40ae51",
                     "expectedControlType": "Quaternion",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "ToggleUI",
-                    "type": "Button",
-                    "id": "2a3add5e-f708-4f28-88ce-44aa8bb158f5",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "SwitchScene",
-                    "type": "Button",
-                    "id": "3c9add5e-f708-4f28-88ce-44aa8bb158f6",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Escape",
-                    "type": "Button",
-                    "id": "8704d692-c4d1-4a57-8c4d-a5e985631d5f",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "ToggleResponsiveDistance",
-                    "type": "Button",
-                    "id": "a5b6c7d8-e9f0-1234-5678-90abcdef1234",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "SetDistance3Yards",
-                    "type": "Button",
-                    "id": "c1d2e3f4-5678-90ab-cdef-123456789012",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "SetDistance7Yards",
-                    "type": "Button",
-                    "id": "d2e3f4a5-6789-01bc-def2-234567890123",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "SetDistance15Yards",
-                    "type": "Button",
-                    "id": "e3f4a5b6-7890-12cd-ef34-345678901234",
-                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -1150,208 +865,6 @@
                     "processors": "",
                     "groups": "XR",
                     "action": "TrackedDeviceOrientation",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b7f2deec-1a4d-4251-beff-83516d537ff3",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ToggleUI",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "bf5edd03-f494-44c3-a442-42a12f699d46",
-                    "path": "<Keyboard>/f1",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "ToggleUI",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "cf5edd03-f494-44c3-a442-42a12f699d47",
-                    "path": "<Keyboard>/f5",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SwitchScene",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "836ae5ba-c42d-4903-a77d-0d3ef85cf335",
-                    "path": "<Keyboard>/escape",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Escape",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b9c8d0e1-f2a3-4567-89ab-cdef01234567",
-                    "path": "<Keyboard>/r",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "ToggleResponsiveDistance",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567890",
-                    "path": "<Keyboard>/1",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SetDistance3Yards",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "f2a3b4c5-d6e7-8901-bcde-f23456789012",
-                    "path": "<Keyboard>/numpad1",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SetDistance3Yards",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "f3a4b5c6-d7e8-9012-cdef-345678901234",
-                    "path": "<Keyboard>/2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SetDistance7Yards",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "f4a5b6c7-d8e9-0123-def0-456789012345",
-                    "path": "<Keyboard>/numpad2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SetDistance7Yards",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "f5a6b7c8-d9e0-1234-ef01-567890123456",
-                    "path": "<Keyboard>/3",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SetDistance15Yards",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "f6a7b8c9-d0e1-2345-f012-678901234567",
-                    "path": "<Keyboard>/numpad3",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SetDistance15Yards",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "ExitModal",
-            "id": "17d51a14-5f8a-4105-8f50-da56c057cba5",
-            "actions": [
-                {
-                    "name": "Exit",
-                    "type": "Button",
-                    "id": "8dfce19b-85d8-4ef3-8ba3-0c6d0365fa25",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Back",
-                    "type": "Button",
-                    "id": "8154c5a6-3727-4376-88c9-ac5bb65775a7",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                }
-            ],
-            "bindings": [
-                {
-                    "name": "",
-                    "id": "0aaa9f57-fdf6-4bf4-b3c8-35992bbd197f",
-                    "path": "<Keyboard>/e",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Exit",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "59f78304-ca91-472b-a5d5-2f012eb05fe8",
-                    "path": "<Keyboard>/enter",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Exit",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "81e037b8-4453-4aeb-9b1b-4f0060352691",
-                    "path": "<Keyboard>/numpadEnter",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Exit",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "706db2b8-2280-4e06-9acf-49b2d11dd080",
-                    "path": "<Keyboard>/b",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Back",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7a1d010b-4dae-4a07-9c16-b0387d55e4e8",
-                    "path": "<Keyboard>/escape",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Back",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

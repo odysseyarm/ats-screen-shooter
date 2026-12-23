@@ -1,0 +1,59 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="OdysseyBrand.uss" />
+    <Style src="RangeHud.uss" />
+    <ui:VisualElement name="Hud" class="hud" picking-mode="Ignore">
+        <ui:VisualElement class="oa-panel trackers">
+            <ui:Label text="TRACKERS" class="eyebrow" />
+            <ui:Label name="TrackersStatus" class="muted" />
+            <ui:VisualElement name="Trackers" />
+            <ui:Label name="ZeroHint" text="To zero, aim at the center of the screen, then select Zero." class="muted hint" />
+        </ui:VisualElement>
+        <ui:VisualElement class="bars" picking-mode="Ignore">
+            <ui:VisualElement name="TargetBar" class="oa-panel bar">
+                <ui:VisualElement class="segments">
+                    <ui:Button name="Qualification"><ui:Label text="Qualification" /></ui:Button>
+                    <ui:Button name="Reactive"><ui:Label text="Reactive" /><ui:Label text="X" class="key" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement name="DistanceControls" class="group">
+                    <ui:VisualElement class="divider" />
+                    <ui:VisualElement class="segments">
+                        <ui:Button name="Yards3"><ui:Label text="3 yd" /><ui:Label text="1" class="key" /></ui:Button>
+                        <ui:Button name="Yards7"><ui:Label text="7 yd" /><ui:Label text="2" class="key" /></ui:Button>
+                        <ui:Button name="Yards15"><ui:Label text="15 yd" /><ui:Label text="3" class="key" /></ui:Button>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="divider" />
+                    <ui:Button name="MatchDistance" class="toggle"><ui:Label text="Match my distance" /><ui:Label text="R" class="key" /></ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="oa-panel bar">
+                <ui:VisualElement class="segments">
+                    <ui:Button name="Indoor"><ui:Label text="Indoor" /></ui:Button>
+                    <ui:Button name="Outdoor"><ui:Label text="Outdoor" /><ui:Label text="F5" class="key" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement name="LightControls" class="group">
+                    <ui:VisualElement class="divider" />
+                    <ui:VisualElement class="segments">
+                        <ui:Button name="Day"><ui:Label text="Day" /></ui:Button>
+                        <ui:Button name="Night"><ui:Label text="Night" /><ui:Label text="F6" class="key" /></ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="divider" />
+                <ui:Button name="TrueSize" class="toggle"><ui:Label text="True size" /><ui:Label text="T" class="key" /></ui:Button>
+                <ui:Button name="Crosshairs" class="toggle"><ui:Label text="Crosshairs" /><ui:Label text="F3" class="key" /></ui:Button>
+                <ui:Button name="ZeroTarget" class="toggle"><ui:Label text="Zero target" /><ui:Label text="F4" class="key" /></ui:Button>
+                <ui:VisualElement class="divider" />
+                <ui:Button name="ClearHoles" class="action"><ui:Label text="Clear holes" /><ui:Label text="F2" class="key" /></ui:Button>
+                <ui:Button name="Hide" class="action"><ui:Label text="Hide" /><ui:Label text="F1" class="key" /></ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="QuitDialog" class="backdrop">
+        <ui:VisualElement class="oa-panel dialog">
+            <ui:Label text="Quit the demo?" class="title" />
+            <ui:VisualElement class="dialog-buttons">
+                <ui:Button name="CancelQuit"><ui:Label text="Cancel" /><ui:Label text="Esc" class="key" /></ui:Button>
+                <ui:Button name="ConfirmQuit" class="oa-button-primary"><ui:Label text="Quit" /><ui:Label text="Enter" class="key" /></ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,9 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!5 &1
-TimeManager:
-  m_ObjectHideFlags: 0
-  Fixed Timestep: 0.00666667
-  Maximum Allowed Timestep: 0.33333334
-  m_TimeScale: 1
-  Maximum Particle Timestep: 0.03
+version https://git-lfs.github.com/spec/v1
+oid sha256:3ad38563359c96a97b4a9c173f87be36891e9b5146d124be60df295fbf2cac14
+size 208

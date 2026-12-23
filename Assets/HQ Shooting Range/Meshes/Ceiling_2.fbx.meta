@@ -1,181 +1,521 @@
 fileFormatVersion: 2
 guid: 3cef6743a8680f647bb10f4ade2a9ec7
-timeCreated: 1521919978
-licenseType: Store
 ModelImporter:
-  serializedVersion: 22
-  fileIDToRecycleName:
-    100000: //RootNode
-    100002: Bullet_Catcher_Wall_1.5m
-    100004: Ceiling
-    100006: Ceiling 2
-    100008: Cupboard
-    100010: Cupboard door left
-    100012: Cupboard door right
-    100014: Door
-    100016: Door_Frame
-    100018: Door_Frame.001
-    100020: Floor_2
-    100022: Floor_3x3m
-    100024: Gun Desk
-    100026: Metall Partition
-    100028: Rails 1
-    100030: Rails 2
-    100032: Rails 3
-    100034: Rails 4
-    100036: Rails 5
-    100038: Rails 6
-    100040: Room
-    100042: Table
-    100044: Target 1
-    100046: Target 2
-    100048: Target 3
-    100050: Target 4
-    100052: Target 5
-    100054: Target 6
-    100056: Tumblr
-    100058: Tumblr 2
-    100060: Wall_1.5m
-    100062: Wall_3m
-    100064: Wall_3m_v2
-    100066: Wall_6m
-    400000: //RootNode
-    400002: Bullet_Catcher_Wall_1.5m
-    400004: Ceiling
-    400006: Ceiling 2
-    400008: Cupboard
-    400010: Cupboard door left
-    400012: Cupboard door right
-    400014: Door
-    400016: Door_Frame
-    400018: Door_Frame.001
-    400020: Floor_2
-    400022: Floor_3x3m
-    400024: Gun Desk
-    400026: Metall Partition
-    400028: Rails 1
-    400030: Rails 2
-    400032: Rails 3
-    400034: Rails 4
-    400036: Rails 5
-    400038: Rails 6
-    400040: Room
-    400042: Table
-    400044: Target 1
-    400046: Target 2
-    400048: Target 3
-    400050: Target 4
-    400052: Target 5
-    400054: Target 6
-    400056: Tumblr
-    400058: Tumblr 2
-    400060: Wall_1.5m
-    400062: Wall_3m
-    400064: Wall_3m_v2
-    400066: Wall_6m
-    2100000: Ceiling
-    2100002: Light
-    2300000: //RootNode
-    2300002: Bullet_Catcher_Wall_1.5m
-    2300004: Ceiling
-    2300006: Ceiling 2
-    2300008: Cupboard
-    2300010: Cupboard door left
-    2300012: Cupboard door right
-    2300014: Door
-    2300016: Door_Frame
-    2300018: Door_Frame.001
-    2300020: Floor_2
-    2300022: Floor_3x3m
-    2300024: Gun Desk
-    2300026: Metall Partition
-    2300028: Rails 1
-    2300030: Rails 2
-    2300032: Rails 3
-    2300034: Rails 4
-    2300036: Rails 5
-    2300038: Rails 6
-    2300040: Room
-    2300042: Table
-    2300044: Target 1
-    2300046: Target 2
-    2300048: Target 3
-    2300050: Target 4
-    2300052: Target 5
-    2300054: Target 6
-    2300056: Tumblr
-    2300058: Tumblr 2
-    2300060: Wall_1.5m
-    2300062: Wall_3m
-    2300064: Wall_3m_v2
-    2300066: Wall_6m
-    3300000: //RootNode
-    3300002: Bullet_Catcher_Wall_1.5m
-    3300004: Ceiling
-    3300006: Ceiling 2
-    3300008: Cupboard
-    3300010: Cupboard door left
-    3300012: Cupboard door right
-    3300014: Door
-    3300016: Door_Frame
-    3300018: Door_Frame.001
-    3300020: Floor_2
-    3300022: Floor_3x3m
-    3300024: Gun Desk
-    3300026: Metall Partition
-    3300028: Rails 1
-    3300030: Rails 2
-    3300032: Rails 3
-    3300034: Rails 4
-    3300036: Rails 5
-    3300038: Rails 6
-    3300040: Room
-    3300042: Table
-    3300044: Target 1
-    3300046: Target 2
-    3300048: Target 3
-    3300050: Target 4
-    3300052: Target 5
-    3300054: Target 6
-    3300056: Tumblr
-    3300058: Tumblr 2
-    3300060: Wall_1.5m
-    3300062: Wall_3m
-    3300064: Wall_3m_v2
-    3300066: Wall_6m
-    4300000: Ceiling 2
-    4300002: Door_Frame.001
-    4300004: Door_Frame
-    4300006: Room
-    4300008: Wall_6m
-    4300010: Bullet_Catcher_Wall_1.5m
-    4300012: Wall_1.5m
-    4300014: Wall_3m
-    4300016: Wall_3m_v2
-    4300018: Floor_2
-    4300020: Floor_3x3m
-    4300022: Tumblr 2
-    4300024: Tumblr
-    4300026: Table
-    4300028: Cupboard door right
-    4300030: Cupboard door left
-    4300032: Rails 1
-    4300034: Rails 2
-    4300036: Rails 3
-    4300038: Rails 4
-    4300040: Rails 5
-    4300042: Target 1
-    4300044: Target 2
-    4300046: Target 3
-    4300048: Target 4
-    4300050: Target 5
-    4300052: Target 6
-    4300054: Rails 6
-    4300056: Gun Desk
-    4300058: Door
-    4300060: Cupboard
-    4300062: Ceiling
-    4300064: Metall Partition
+  serializedVersion: 24600
+  internalIDToNameTable:
+  - first:
+      1: 100000
+    second: //RootNode
+  - first:
+      1: 100002
+    second: Bullet_Catcher_Wall_1.5m
+  - first:
+      1: 100004
+    second: Ceiling
+  - first:
+      1: 100006
+    second: Ceiling 2
+  - first:
+      1: 100008
+    second: Cupboard
+  - first:
+      1: 100010
+    second: Cupboard door left
+  - first:
+      1: 100012
+    second: Cupboard door right
+  - first:
+      1: 100014
+    second: Door
+  - first:
+      1: 100016
+    second: Door_Frame
+  - first:
+      1: 100018
+    second: Door_Frame.001
+  - first:
+      1: 100020
+    second: Floor_2
+  - first:
+      1: 100022
+    second: Floor_3x3m
+  - first:
+      1: 100024
+    second: Gun Desk
+  - first:
+      1: 100026
+    second: Metall Partition
+  - first:
+      1: 100028
+    second: Rails 1
+  - first:
+      1: 100030
+    second: Rails 2
+  - first:
+      1: 100032
+    second: Rails 3
+  - first:
+      1: 100034
+    second: Rails 4
+  - first:
+      1: 100036
+    second: Rails 5
+  - first:
+      1: 100038
+    second: Rails 6
+  - first:
+      1: 100040
+    second: Room
+  - first:
+      1: 100042
+    second: Table
+  - first:
+      1: 100044
+    second: Target 1
+  - first:
+      1: 100046
+    second: Target 2
+  - first:
+      1: 100048
+    second: Target 3
+  - first:
+      1: 100050
+    second: Target 4
+  - first:
+      1: 100052
+    second: Target 5
+  - first:
+      1: 100054
+    second: Target 6
+  - first:
+      1: 100056
+    second: Tumblr
+  - first:
+      1: 100058
+    second: Tumblr 2
+  - first:
+      1: 100060
+    second: Wall_1.5m
+  - first:
+      1: 100062
+    second: Wall_3m
+  - first:
+      1: 100064
+    second: Wall_3m_v2
+  - first:
+      1: 100066
+    second: Wall_6m
+  - first:
+      4: 400000
+    second: //RootNode
+  - first:
+      4: 400002
+    second: Bullet_Catcher_Wall_1.5m
+  - first:
+      4: 400004
+    second: Ceiling
+  - first:
+      4: 400006
+    second: Ceiling 2
+  - first:
+      4: 400008
+    second: Cupboard
+  - first:
+      4: 400010
+    second: Cupboard door left
+  - first:
+      4: 400012
+    second: Cupboard door right
+  - first:
+      4: 400014
+    second: Door
+  - first:
+      4: 400016
+    second: Door_Frame
+  - first:
+      4: 400018
+    second: Door_Frame.001
+  - first:
+      4: 400020
+    second: Floor_2
+  - first:
+      4: 400022
+    second: Floor_3x3m
+  - first:
+      4: 400024
+    second: Gun Desk
+  - first:
+      4: 400026
+    second: Metall Partition
+  - first:
+      4: 400028
+    second: Rails 1
+  - first:
+      4: 400030
+    second: Rails 2
+  - first:
+      4: 400032
+    second: Rails 3
+  - first:
+      4: 400034
+    second: Rails 4
+  - first:
+      4: 400036
+    second: Rails 5
+  - first:
+      4: 400038
+    second: Rails 6
+  - first:
+      4: 400040
+    second: Room
+  - first:
+      4: 400042
+    second: Table
+  - first:
+      4: 400044
+    second: Target 1
+  - first:
+      4: 400046
+    second: Target 2
+  - first:
+      4: 400048
+    second: Target 3
+  - first:
+      4: 400050
+    second: Target 4
+  - first:
+      4: 400052
+    second: Target 5
+  - first:
+      4: 400054
+    second: Target 6
+  - first:
+      4: 400056
+    second: Tumblr
+  - first:
+      4: 400058
+    second: Tumblr 2
+  - first:
+      4: 400060
+    second: Wall_1.5m
+  - first:
+      4: 400062
+    second: Wall_3m
+  - first:
+      4: 400064
+    second: Wall_3m_v2
+  - first:
+      4: 400066
+    second: Wall_6m
+  - first:
+      21: 2100000
+    second: Ceiling
+  - first:
+      21: 2100002
+    second: Light
+  - first:
+      23: 2300000
+    second: //RootNode
+  - first:
+      23: 2300002
+    second: Bullet_Catcher_Wall_1.5m
+  - first:
+      23: 2300004
+    second: Ceiling
+  - first:
+      23: 2300006
+    second: Ceiling 2
+  - first:
+      23: 2300008
+    second: Cupboard
+  - first:
+      23: 2300010
+    second: Cupboard door left
+  - first:
+      23: 2300012
+    second: Cupboard door right
+  - first:
+      23: 2300014
+    second: Door
+  - first:
+      23: 2300016
+    second: Door_Frame
+  - first:
+      23: 2300018
+    second: Door_Frame.001
+  - first:
+      23: 2300020
+    second: Floor_2
+  - first:
+      23: 2300022
+    second: Floor_3x3m
+  - first:
+      23: 2300024
+    second: Gun Desk
+  - first:
+      23: 2300026
+    second: Metall Partition
+  - first:
+      23: 2300028
+    second: Rails 1
+  - first:
+      23: 2300030
+    second: Rails 2
+  - first:
+      23: 2300032
+    second: Rails 3
+  - first:
+      23: 2300034
+    second: Rails 4
+  - first:
+      23: 2300036
+    second: Rails 5
+  - first:
+      23: 2300038
+    second: Rails 6
+  - first:
+      23: 2300040
+    second: Room
+  - first:
+      23: 2300042
+    second: Table
+  - first:
+      23: 2300044
+    second: Target 1
+  - first:
+      23: 2300046
+    second: Target 2
+  - first:
+      23: 2300048
+    second: Target 3
+  - first:
+      23: 2300050
+    second: Target 4
+  - first:
+      23: 2300052
+    second: Target 5
+  - first:
+      23: 2300054
+    second: Target 6
+  - first:
+      23: 2300056
+    second: Tumblr
+  - first:
+      23: 2300058
+    second: Tumblr 2
+  - first:
+      23: 2300060
+    second: Wall_1.5m
+  - first:
+      23: 2300062
+    second: Wall_3m
+  - first:
+      23: 2300064
+    second: Wall_3m_v2
+  - first:
+      23: 2300066
+    second: Wall_6m
+  - first:
+      33: 3300000
+    second: //RootNode
+  - first:
+      33: 3300002
+    second: Bullet_Catcher_Wall_1.5m
+  - first:
+      33: 3300004
+    second: Ceiling
+  - first:
+      33: 3300006
+    second: Ceiling 2
+  - first:
+      33: 3300008
+    second: Cupboard
+  - first:
+      33: 3300010
+    second: Cupboard door left
+  - first:
+      33: 3300012
+    second: Cupboard door right
+  - first:
+      33: 3300014
+    second: Door
+  - first:
+      33: 3300016
+    second: Door_Frame
+  - first:
+      33: 3300018
+    second: Door_Frame.001
+  - first:
+      33: 3300020
+    second: Floor_2
+  - first:
+      33: 3300022
+    second: Floor_3x3m
+  - first:
+      33: 3300024
+    second: Gun Desk
+  - first:
+      33: 3300026
+    second: Metall Partition
+  - first:
+      33: 3300028
+    second: Rails 1
+  - first:
+      33: 3300030
+    second: Rails 2
+  - first:
+      33: 3300032
+    second: Rails 3
+  - first:
+      33: 3300034
+    second: Rails 4
+  - first:
+      33: 3300036
+    second: Rails 5
+  - first:
+      33: 3300038
+    second: Rails 6
+  - first:
+      33: 3300040
+    second: Room
+  - first:
+      33: 3300042
+    second: Table
+  - first:
+      33: 3300044
+    second: Target 1
+  - first:
+      33: 3300046
+    second: Target 2
+  - first:
+      33: 3300048
+    second: Target 3
+  - first:
+      33: 3300050
+    second: Target 4
+  - first:
+      33: 3300052
+    second: Target 5
+  - first:
+      33: 3300054
+    second: Target 6
+  - first:
+      33: 3300056
+    second: Tumblr
+  - first:
+      33: 3300058
+    second: Tumblr 2
+  - first:
+      33: 3300060
+    second: Wall_1.5m
+  - first:
+      33: 3300062
+    second: Wall_3m
+  - first:
+      33: 3300064
+    second: Wall_3m_v2
+  - first:
+      33: 3300066
+    second: Wall_6m
+  - first:
+      43: 4300000
+    second: Ceiling 2
+  - first:
+      43: 4300002
+    second: Door_Frame.001
+  - first:
+      43: 4300004
+    second: Door_Frame
+  - first:
+      43: 4300006
+    second: Room
+  - first:
+      43: 4300008
+    second: Wall_6m
+  - first:
+      43: 4300010
+    second: Bullet_Catcher_Wall_1.5m
+  - first:
+      43: 4300012
+    second: Wall_1.5m
+  - first:
+      43: 4300014
+    second: Wall_3m
+  - first:
+      43: 4300016
+    second: Wall_3m_v2
+  - first:
+      43: 4300018
+    second: Floor_2
+  - first:
+      43: 4300020
+    second: Floor_3x3m
+  - first:
+      43: 4300022
+    second: Tumblr 2
+  - first:
+      43: 4300024
+    second: Tumblr
+  - first:
+      43: 4300026
+    second: Table
+  - first:
+      43: 4300028
+    second: Cupboard door right
+  - first:
+      43: 4300030
+    second: Cupboard door left
+  - first:
+      43: 4300032
+    second: Rails 1
+  - first:
+      43: 4300034
+    second: Rails 2
+  - first:
+      43: 4300036
+    second: Rails 3
+  - first:
+      43: 4300038
+    second: Rails 4
+  - first:
+      43: 4300040
+    second: Rails 5
+  - first:
+      43: 4300042
+    second: Target 1
+  - first:
+      43: 4300044
+    second: Target 2
+  - first:
+      43: 4300046
+    second: Target 3
+  - first:
+      43: 4300048
+    second: Target 4
+  - first:
+      43: 4300050
+    second: Target 5
+  - first:
+      43: 4300052
+    second: Target 6
+  - first:
+      43: 4300054
+    second: Rails 6
+  - first:
+      43: 4300056
+    second: Gun Desk
+  - first:
+      43: 4300058
+    second: Door
+  - first:
+      43: 4300060
+    second: Cupboard
+  - first:
+      43: 4300062
+    second: Ceiling
+  - first:
+      43: 4300064
+    second: Metall Partition
   externalObjects:
   - first:
       type: UnityEngine:Material
@@ -278,23 +618,24 @@ ModelImporter:
       name: Wood
     second: {fileID: 2100000, guid: c04a76bbdcffb7c4f9ed9991fcf81bdb, type: 2}
   materials:
-    importMaterials: 1
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
     resampleCurves: 1
     optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
+    importConstraints: 0
     animationCompression: 1
     animationRotationError: 0.5
     animationPositionError: 0.5
@@ -309,32 +650,57 @@ ModelImporter:
     globalScale: 1
     meshCompression: 0
     addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
     importVisibility: 1
     importBlendShapes: 1
     importCameras: 1
     importLights: 1
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 1
     swapUVChannels: 0
     generateSecondaryUV: 0
     useFileUnits: 1
-    optimizeMeshForGPU: 1
     keepQuads: 0
     weldVertices: 1
+    bakeAxisConversion: 0
     preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
     secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
     secondaryUVPackMargin: 4
     useFileScale: 1
+    strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0
     tangentImportMode: 3
     normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 1
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
   importAnimation: 1
-  copyAvatar: 0
   humanDescription:
-    serializedVersion: 2
+    serializedVersion: 3
     human: []
     skeleton: []
     armTwist: 0.5
@@ -344,15 +710,21 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
+    globalScale: 1
     rootMotionBoneName: 
-    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
     hasTranslationDoF: 0
     hasExtraRoot: 0
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 0
   humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
   additionalBone: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}
