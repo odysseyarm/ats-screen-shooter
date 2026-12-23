@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
@@ -11,7 +13,10 @@ using ohc = OdysseyArm.HubClient;
 /// </summary>
 public class HubConnection : MonoBehaviour
 {
-    private const byte ScreenId = 0;
+    private const byte ScreenCount = 6;
+    private const string ScreenArgumentName = "--odyssey-screen";
+    private const string ScreenSetting = "OdysseyScreen";
+    private const float ScreenPollSeconds = 1f;
     private const uint GrpcNotFound = 5;
     private const uint GrpcFailedPrecondition = 9;
 
@@ -19,22 +24,78 @@ public class HubConnection : MonoBehaviour
     private static readonly ohc.uniffi.Vector3f32 SightOffset = new(0f, -0.0635f, 0f);
     private static readonly ohc.uniffi.Vector2f32 ScreenCenter = new(0.5f, 0.5f);
 
-    public event Action<ohc.uniffi.ScreenInfo> ScreenLoaded;
+    // Static so that the argument, the player's later choice over it and the screen in play survive
+    // switching ranges.
+    private static byte? requestedScreen;
+    private static byte? heldScreen;
+
     public event Action<ohc.uniffi.Device[]> DevicesChanged;
     public event Action<ohc.uniffi.Device, ohc.uniffi.TrackingEvent> Tracked;
     public event Action<ohc.uniffi.Device, uint> Fired;
     public event Action<ohc.uniffi.Device, ushort> ShotDelayChanged;
     public event Action<ohc.uniffi.Device, bool> ZeroFinished;
-    public event Action ConnectionChanged;
+    /// <summary>Raised on a change of the connection, the calibrations or the chosen screen.</summary>
+    public event Action StatusChanged;
 
     public bool IsConnected { get; private set; }
-    /// <summary>The hub is reachable, but the screen has no usable calibration.</summary>
-    public bool NeedsCalibration { get; private set; }
+    /// <summary>Calibrated screens, by id. Empty without a connection.</summary>
+    public IReadOnlyList<ohc.uniffi.ScreenInfo> Screens { get; private set; } = Array.Empty<ohc.uniffi.ScreenInfo>();
+    /// <summary>The screen the game is on, or null while there is none to play on.</summary>
+    public ohc.uniffi.ScreenInfo ChosenScreen { get; private set; }
+    /// <summary>Screen id from the launch argument, until the player picks another.</summary>
+    public byte? RequestedScreen => requestedScreen;
+    public bool NeedsCalibration =>
+        IsConnected && ChosenScreen == null && (requestedScreen != null || Screens.Count == 0);
+    public bool NeedsChoice => ChosenScreen == null && requestedScreen == null && Screens.Count > 1;
 
     private readonly CancellationTokenSource stop = new();
     private ohc.Client client;
 
     public static string Id(ohc.uniffi.Device device) => BitConverter.ToString(device.Uuid);
+
+    /// <summary>Reads <c>--odyssey-screen</c> from a command line. An invalid id is ignored.</summary>
+    public static byte? ScreenArgument(string[] args)
+    {
+        int at = Array.IndexOf(args, ScreenArgumentName);
+        if (at < 0) return null;
+        if (at + 1 < args.Length
+            && byte.TryParse(args[at + 1], NumberStyles.None, CultureInfo.InvariantCulture, out var id)
+            && id < ScreenCount)
+            return id;
+        Debug.LogWarning($"Ignoring {ScreenArgumentName}: it takes a screen id from 0 to {ScreenCount - 1}");
+        return null;
+    }
+
+    /// <summary>
+    /// Picks the screen to play on: the requested one, else the one in play, else the saved one,
+    /// else the only calibrated one. Returns null when the requested screen is not calibrated, or
+    /// the player has to choose.
+    /// </summary>
+    public static byte? SelectScreen(byte? requested, byte? held, int saved, byte[] calibrated)
+    {
+        if (requested is { } wanted) return Array.IndexOf(calibrated, wanted) >= 0 ? wanted : null;
+        if (held is { } current && Array.IndexOf(calibrated, current) >= 0) return current;
+        foreach (var id in calibrated)
+            if (id == saved) return id;
+        return calibrated.Length == 1 ? calibrated[0] : null;
+    }
+
+    /// <summary>Switches to the screen the player chose, now and on later launches.</summary>
+    public void PickScreen(byte id)
+    {
+        requestedScreen = null;
+        heldScreen = id;
+        PlayerPrefs.SetInt(ScreenSetting, id);
+        PlayerPrefs.Save();
+        SetStatus(IsConnected, Screens);
+    }
+
+    [RuntimeInitializeOnLoadMethod]
+    private static void ReadArguments()
+    {
+        requestedScreen = ScreenArgument(Environment.GetCommandLineArgs());
+        heldScreen = null;
+    }
 
     private async void Start()
     {
@@ -58,14 +119,13 @@ public class HubConnection : MonoBehaviour
         using var session = CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
         var hub = client = new ohc.Client();
         var work = new List<Task>();
-        var needsCalibration = false;
         try
         {
             await hub.Connect();
-            var screen = await hub.GetScreenInfoById(ScreenId);
+            var screens = await ReadScreens(hub);
             session.Token.ThrowIfCancellationRequested();
-            ScreenLoaded?.Invoke(screen);
-            SetStatus(true, false);
+            SetStatus(true, screens);
+            work.Add(WatchScreens(hub, session.Token));
 
             var watched = new HashSet<string>();
             work.Add(Read<ohc.uniffi.Event>(hub.SubscribeEvents, Handle, session.Token));
@@ -79,8 +139,6 @@ public class HubConnection : MonoBehaviour
         }
         catch (ohc.uniffi.ClientException e)
         {
-            // Until the session is connected, only the request for the screen can fail this way.
-            needsCalibration = !IsConnected && IsCalibrationMissing(e);
             Debug.Log($"Odyssey hub unavailable, trying again: {Describe(e)}");
         }
         finally
@@ -89,7 +147,7 @@ public class HubConnection : MonoBehaviour
             Release();
             if (!stop.IsCancellationRequested)
             {
-                SetStatus(false, needsCalibration);
+                SetStatus(false, Array.Empty<ohc.uniffi.ScreenInfo>());
                 DevicesChanged?.Invoke(Array.Empty<ohc.uniffi.Device>());
             }
             await Drain(work);
@@ -232,12 +290,51 @@ public class HubConnection : MonoBehaviour
         }
     }
 
-    private void SetStatus(bool connected, bool needsCalibration)
+    private static async Task<ohc.uniffi.ScreenInfo[]> ReadScreens(ohc.Client hub)
     {
-        if (IsConnected == connected && NeedsCalibration == needsCalibration) return;
+        var screens = new List<ohc.uniffi.ScreenInfo>();
+        for (byte id = 0; id < ScreenCount; id++)
+        {
+            try
+            {
+                screens.Add(await hub.GetScreenInfoById(id));
+            }
+            catch (ohc.uniffi.ClientException e) when (IsCalibrationMissing(e)) { }
+        }
+        return screens.ToArray();
+    }
+
+    // The hub sends no event for a calibration that appears, changes or disappears.
+    private async Task WatchScreens(ohc.Client hub, CancellationToken token)
+    {
+        try
+        {
+            while (true)
+            {
+                await Awaitable.WaitForSecondsAsync(ScreenPollSeconds, token);
+                var screens = await ReadScreens(hub);
+                token.ThrowIfCancellationRequested();
+                SetStatus(true, screens);
+            }
+        }
+        catch (ohc.uniffi.ClientException e)
+        {
+            Debug.Log($"Odyssey screens unavailable: {Describe(e)}");
+        }
+    }
+
+    private void SetStatus(bool connected, IReadOnlyList<ohc.uniffi.ScreenInfo> screens)
+    {
+        var id = SelectScreen(
+            requestedScreen, heldScreen, PlayerPrefs.GetInt(ScreenSetting, -1),
+            screens.Select(s => s.Id).ToArray());
+        heldScreen = id ?? heldScreen;
+        var chosen = screens.FirstOrDefault(s => s.Id == id);
+        if (IsConnected == connected && Equals(ChosenScreen, chosen) && Screens.SequenceEqual(screens)) return;
         IsConnected = connected;
-        NeedsCalibration = needsCalibration;
-        ConnectionChanged?.Invoke();
+        Screens = screens;
+        ChosenScreen = chosen;
+        StatusChanged?.Invoke();
     }
 
     private static bool IsCalibrationMissing(ohc.uniffi.ClientException error) =>

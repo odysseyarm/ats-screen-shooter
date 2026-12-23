@@ -38,6 +38,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="divider" />
+                <ui:Button name="ChangeScreen" class="action"><ui:Label name="ScreenName" /></ui:Button>
                 <ui:Button name="TrueSize" class="toggle"><ui:Label text="True size" /><ui:Label text="T" class="key" /></ui:Button>
                 <ui:Button name="Crosshairs" class="toggle"><ui:Label text="Crosshairs" /><ui:Label text="F3" class="key" /></ui:Button>
                 <ui:Button name="ZeroTarget" class="toggle"><ui:Label text="Zero target" /><ui:Label text="F4" class="key" /></ui:Button>
@@ -45,6 +46,12 @@
                 <ui:Button name="ClearHoles" class="action"><ui:Label text="Clear holes" /><ui:Label text="F2" class="key" /></ui:Button>
                 <ui:Button name="Hide" class="action"><ui:Label text="Hide" /><ui:Label text="F1" class="key" /></ui:Button>
             </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="ScreenDialog" class="backdrop">
+        <ui:VisualElement class="oa-panel dialog">
+            <ui:Label text="Which screen is this game on?" class="title" />
+            <ui:VisualElement name="Screens" class="screens" />
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="QuitDialog" class="backdrop">

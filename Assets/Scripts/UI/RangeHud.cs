@@ -32,11 +32,14 @@ public class RangeHud : MonoBehaviour
     [SerializeField] private QualificationTarget qualification;
 
     private readonly Dictionary<string, (string text, float until)> zeroResults = new();
+    // Trackers whose last request from here was a zero, which Odyssey Desktop has not saved.
+    private readonly HashSet<string> unsavedZeros = new();
     private readonly List<(InputAction action, Action<InputAction.CallbackContext> run)> keys = new();
-    private readonly List<(Shooter shooter, Label status)> rows = new();
+    private readonly List<(Shooter shooter, Label status, Button zero)> rows = new();
     private AppControls controls;
     private VisualElement root;
     private bool isQuitting;
+    private bool isChangingScreen;
 
     private void OnEnable()
     {
@@ -54,6 +57,7 @@ public class RangeHud : MonoBehaviour
         Bind(controls.Range.ConfirmQuit, () => { if (isQuitting) Quit(); }, "ConfirmQuit");
         Click("Indoor", () => { if (IsOutdoor) SceneManager.LoadScene(IndoorScene); });
         Click("Outdoor", () => { if (!IsOutdoor) SceneManager.LoadScene(OutdoorScene); });
+        Click("ChangeScreen", () => isChangingScreen = true);
 
         if (IsOutdoor)
         {
@@ -73,16 +77,16 @@ public class RangeHud : MonoBehaviour
                 () => qualification.MatchesShooterDistance = !qualification.MatchesShooterDistance, "MatchDistance");
         }
 
-        hub.ConnectionChanged += Render;
+        hub.StatusChanged += RenderScreens;
         hub.ZeroFinished += ShowZeroResult;
         shooters.Changed += RenderTrackers;
         RenderTrackers();
-        Render();
+        RenderScreens();
     }
 
     private void OnDisable()
     {
-        hub.ConnectionChanged -= Render;
+        hub.StatusChanged -= RenderScreens;
         hub.ZeroFinished -= ShowZeroResult;
         shooters.Changed -= RenderTrackers;
         foreach (var (action, run) in keys)
@@ -96,7 +100,11 @@ public class RangeHud : MonoBehaviour
 
     private void Update()
     {
-        foreach (var (shooter, status) in rows) status.text = Status(shooter);
+        foreach (var (shooter, status, zero) in rows)
+        {
+            status.text = Status(shooter);
+            zero.SetEnabled(shooter.IsTracked);
+        }
         // It needs the distance of a tracker, and True size already does what it does.
         if (IsOutdoor) root.Q("MatchDistance").SetEnabled(!view.TrueSize && shooters.Viewer != null);
     }
@@ -123,6 +131,14 @@ public class RangeHud : MonoBehaviour
 
     private void Render()
     {
+        bool isChoosing = hub.NeedsChoice || (isChangingScreen && hub.Screens.Count > 1);
+        shooters.AcceptsShots = !isChoosing;
+        // Disabled controls cannot take the keyboard focus from behind the question.
+        root.Q("Hud").SetEnabled(!isChoosing);
+        Show("ScreenDialog", isChoosing);
+        Show("ChangeScreen", hub.Screens.Count > 1);
+        root.Q<Label>("ScreenName").text = hub.ChosenScreen is { } chosen ? ScreenName(chosen.Id) : "Screen";
+        if (isChoosing) FocusScreenButton();
         Show("Hud", !hidden);
         Show("QuitDialog", isQuitting);
         Show("LightControls", IsOutdoor);
@@ -134,10 +150,11 @@ public class RangeHud : MonoBehaviour
         Mark("ZeroTarget", shooters.ShowZeroTarget);
 
         var status = root.Q<Label>("TrackersStatus");
-        status.text = hub.IsConnected ? "No trackers connected. Turn on a tracker."
-            : hub.NeedsCalibration ? "This screen is not calibrated. Calibrate it in Odyssey."
-            : "Not connected to Odyssey. Open Odyssey on this computer.";
-        Show("TrackersStatus", shooters.All.Count == 0);
+        var uncalibrated = hub.RequestedScreen is { } id ? ScreenName(id) : "This screen";
+        status.text = !hub.IsConnected ? "Not connected to Odyssey. Open Odyssey on this computer."
+            : hub.NeedsCalibration ? $"{uncalibrated} is not calibrated. Calibrate it in Odyssey."
+            : "No trackers connected. Turn on a tracker.";
+        Show("TrackersStatus", shooters.All.Count == 0 || hub.NeedsCalibration);
         Show("ZeroHint", shooters.All.Count > 0);
 
         if (!IsOutdoor) return;
@@ -156,6 +173,36 @@ public class RangeHud : MonoBehaviour
 
     private void Mark(string button, bool on) => root.Q(button).EnableInClassList("is-on", on);
 
+    // The labels of Odyssey Desktop, whose screen 1 has id 0.
+    private static string ScreenName(byte id) => $"Screen {id + 1}";
+
+    private void RenderScreens()
+    {
+        var list = root.Q("Screens");
+        list.Clear();
+        foreach (var screen in hub.Screens)
+        {
+            byte id = screen.Id;
+            list.Add(new Button(() => Execute(() =>
+            {
+                isChangingScreen = false;
+                hub.PickScreen(id);
+            })) { text = ScreenName(id) });
+        }
+        Render();
+    }
+
+    private void FocusScreenButton()
+    {
+        var list = root.Q("Screens");
+        // Later, because a button cannot take the focus before its dialog is shown.
+        list.schedule.Execute(() =>
+        {
+            if (root.focusController.focusedElement is not VisualElement focused || !list.Contains(focused))
+                list.Children().FirstOrDefault()?.Focus();
+        });
+    }
+
     private void RenderTrackers()
     {
         var list = root.Q("Trackers");
@@ -163,22 +210,34 @@ public class RangeHud : MonoBehaviour
         rows.Clear();
         foreach (var shooter in shooters.All.OrderBy(s => s.Slot))
         {
-            var row = TrackerRow(shooter, out var status);
+            var row = TrackerRow(shooter, out var status, out var zero);
             list.Add(row);
-            rows.Add((shooter, status));
+            rows.Add((shooter, status, zero));
         }
         Render();
     }
 
-    private VisualElement TrackerRow(Shooter shooter, out Label status)
+    private VisualElement TrackerRow(Shooter shooter, out Label status, out Button zero)
     {
         var number = Text($"{shooter.Slot + 1}", "tracker-number");
         number.style.backgroundColor = shooter.Color;
         var header = Row("tracker-header", number, Text(shooter.Device.Name, "tracker-name"));
         status = Text(Status(shooter), "tracker-status");
 
-        var zero = new Button(() => hub.Zero(shooter.Device)) { text = "Zero" };
-        var reset = new Button(() => hub.ResetZero(shooter.Device)) { text = "Reset zero" };
+        string id = HubConnection.Id(shooter.Device);
+        // The hub zeroes against whatever screen the tracker is aimed at.
+        zero = new Button(() =>
+        {
+            if (!shooter.IsTracked) return;
+            unsavedZeros.Add(id);
+            hub.Zero(shooter.Device);
+        }) { text = "Zero" };
+        zero.SetEnabled(shooter.IsTracked);
+        var reset = new Button(() =>
+        {
+            unsavedZeros.Remove(id);
+            hub.ResetZero(shooter.Device);
+        }) { text = "Undo zero" };
         return Row("tracker", header, status, Row("tracker-buttons", zero, reset));
     }
 
@@ -190,10 +249,14 @@ public class RangeHud : MonoBehaviour
             : state;
     }
 
-    private void ShowZeroResult(ohc.uniffi.Device device, bool worked) =>
-        zeroResults[HubConnection.Id(device)] = (
-            worked ? "Zero updated" : "Zero failed. Aim at the screen and try again.",
-            Time.unscaledTime + ZeroResultSeconds);
+    private void ShowZeroResult(ohc.uniffi.Device device, bool worked)
+    {
+        string id = HubConnection.Id(device);
+        string text = !worked ? "Zero failed. Aim at the screen and try again."
+            : unsavedZeros.Contains(id) ? "Zero updated. To keep it, save it in Odyssey Desktop."
+            : "Zero updated";
+        zeroResults[id] = (text, Time.unscaledTime + ZeroResultSeconds);
+    }
 
     private static VisualElement Row(string style, params VisualElement[] children)
     {

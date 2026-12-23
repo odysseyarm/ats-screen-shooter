@@ -74,6 +74,7 @@
     color: var(--oa-fg-muted);
     margin: 2px 0 6px 30px;
     padding: 0;
+    white-space: normal;
 }
 
 .tracker-buttons {
@@ -177,6 +178,12 @@
 .dialog-buttons {
     flex-direction: row;
     justify-content: flex-end;
+}
+
+.screens {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .oa-button-primary > .key {

@@ -17,6 +17,9 @@ public static class OdysseySpace
     // How far to the shooter's side it starts for a shot along the screen. This exaggerates the angle.
     private const float TracerSide = 0.25f;
 
+    /// <summary>Meters from the sights back to the player's eye, along the sight line.</summary>
+    public const float EyeBehindSights = 0.6f;
+
     public static Vector2 ScreenSize(ohc.uniffi.ScreenInfo screen) => new Vector2(
         Vector2.Distance(ToVector(screen.Tl), ToVector(screen.Tr)),
         Vector2.Distance(ToVector(screen.Tl), ToVector(screen.Bl)));
@@ -36,6 +39,13 @@ public static class OdysseySpace
     }
 
     /// <summary>
+    /// Finds the eye of a player who aims along <paramref name="aimPose"/>, relative to the centre
+    /// of the screen. It stays put while they turn the gun to aim elsewhere.
+    /// </summary>
+    public static Vector3 EyePosition(ohc.uniffi.Pose aimPose, ohc.uniffi.ScreenInfo screen) =>
+        FromScreenCenter(aimPose, screen) + Back(aimPose) * EyeBehindSights;
+
+    /// <summary>
     /// Where the tracer of a shot starts, relative to the centre of the screen.
     /// <paramref name="aimPose"/> is the sight line at the time of the shot.
     /// </summary>
@@ -44,12 +54,15 @@ public static class OdysseySpace
         // The columns are the gun's own axes: right, up, and back toward the shooter.
         var axes = aimPose.Rotation;
         var up = new Vector3(axes.M12, axes.M22, -axes.M32);
-        var back = new Vector3(axes.M13, axes.M23, -axes.M33);
+        var back = Back(aimPose);
         return FromScreenCenter(aimPose, screen)
             - up * TracerDrop
             + back * TracerBack
             + Vector3.right * (back.x * TracerSide);
     }
+
+    private static Vector3 Back(ohc.uniffi.Pose pose) =>
+        new(pose.Rotation.M13, pose.Rotation.M23, -pose.Rotation.M33);
 
     /// <summary>The aimpoint as Unity screen pixels, whose origin is the bottom left.</summary>
     public static Vector2 ToPixels(Vector2 aim) =>

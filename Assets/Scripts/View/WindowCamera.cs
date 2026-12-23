@@ -1,18 +1,17 @@
 using UnityEngine;
+using ohc = OdysseyArm.HubClient;
 
 /// <summary>
 /// The range camera. Normally it stays where the scene put it. With <see cref="TrueSize"/> on, it
-/// moves to where the shooter is in front of the real screen and draws the scene as seen through
-/// that screen, so everything has its real size and shifts as the shooter moves.
+/// moves to the player's eye behind the sights and draws the scene as seen through the real screen,
+/// so everything has its real size and shifts as the player leans.
 /// </summary>
 [RequireComponent(typeof(Camera))]
 public class WindowCamera : MonoBehaviour
 {
     private const float MinDistance = 0.1f;
-    private const float SmoothTime = 0.08f;
-
-    // Used until a tracker sees the screen.
-    private static readonly Vector3 DefaultViewer = new Vector3(0f, 0f, -2f);
+    // Lowest eye, in meters from the center of the screen. The floor of a range is below it.
+    private const float LowestEye = -1f;
 
     // Static so that the choice survives switching ranges.
     private static bool trueSize;
@@ -24,8 +23,8 @@ public class WindowCamera : MonoBehaviour
     private Vector3 homePosition;
     private Quaternion homeRotation;
     private float homeNear;
-    private Vector3 viewer = DefaultViewer;
-    private Vector3 velocity;
+    private Eye eye = new(Eye.Default);
+    private ohc.uniffi.ScreenInfo screen;
 
     [field: SerializeField] public ScreenWindow Window { get; private set; }
     public Camera Camera { get; private set; }
@@ -36,8 +35,7 @@ public class WindowCamera : MonoBehaviour
         set
         {
             trueSize = value;
-            viewer = shooters.Viewer ?? DefaultViewer;
-            velocity = Vector3.zero;
+            SnapEye();
         }
     }
 
@@ -46,7 +44,7 @@ public class WindowCamera : MonoBehaviour
     /// where the picture is as wide as the real screen.
     /// </summary>
     public float ScreenDepth => TrueSize
-        ? -viewer.z
+        ? -eye.Position.z
         : Window.Size.x / 2f / (Mathf.Tan(Camera.fieldOfView * Mathf.Deg2Rad / 2f) * Camera.aspect);
 
     private void Awake()
@@ -58,6 +56,12 @@ public class WindowCamera : MonoBehaviour
 
     private void LateUpdate()
     {
+        // The eye is measured from the screen, so a glide from the old one would mean nothing.
+        if (!Equals(screen, shooters.Screen))
+        {
+            screen = shooters.Screen;
+            SnapEye();
+        }
         if (!TrueSize)
         {
             transform.SetPositionAndRotation(homePosition, homeRotation);
@@ -66,12 +70,18 @@ public class WindowCamera : MonoBehaviour
             return;
         }
 
-        viewer = Vector3.SmoothDamp(viewer, shooters.Viewer ?? viewer, ref velocity, SmoothTime);
-        viewer.z = Mathf.Min(viewer.z, -MinDistance);
+        var (goal, slack) = Eye.Goal(shooters.All);
+        if (goal is { } wanted) eye.Follow(Within(wanted), slack, Time.deltaTime);
+        var viewer = eye.Position;
         transform.SetPositionAndRotation(Window.ToWorld(viewer), Window.transform.rotation);
         Camera.nearClipPlane = clipAtWindow ? -viewer.z : MinDistance;
         Camera.projectionMatrix = Projection(viewer, Window.Size, Camera.nearClipPlane, Camera.farClipPlane);
     }
+
+    private void SnapEye() => eye = new Eye(Within(Eye.Goal(shooters.All).goal ?? Eye.Default));
+
+    private static Vector3 Within(Vector3 point) =>
+        new(point.x, Mathf.Max(point.y, LowestEye), Mathf.Min(point.z, -MinDistance));
 
     /// <summary>
     /// Off-axis projection of an eye looking through a window, after Kooima, "Generalized

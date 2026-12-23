@@ -25,16 +25,20 @@ public class Shooters : MonoBehaviour
 
     public IReadOnlyList<Shooter> All => all;
 
-    /// <summary>The view follows one tracker: the first that sees the screen.</summary>
+    /// <summary>The screen these shooters play on, or null while there is none.</summary>
+    public ohc.uniffi.ScreenInfo Screen => screen;
+
+    /// <summary>The sights of the first tracker that sees the screen. Match my distance follows them.</summary>
     public Vector3? Viewer => all.FirstOrDefault(s => s.IsTracked)?.Position;
 
     public bool ShowCrosshairs { get; set; } = true;
     public bool ShowZeroTarget { get => zeroTargetCanvas.enabled; set => zeroTargetCanvas.enabled = value; }
+    public bool AcceptsShots { get; set; } = true;
 
     private void OnEnable()
     {
         ShowZeroTarget = false;
-        hub.ScreenLoaded += SetScreen;
+        hub.StatusChanged += SetScreen;
         hub.DevicesChanged += SetDevices;
         hub.Tracked += Track;
         hub.Fired += Fire;
@@ -43,7 +47,7 @@ public class Shooters : MonoBehaviour
 
     private void OnDisable()
     {
-        hub.ScreenLoaded -= SetScreen;
+        hub.StatusChanged -= SetScreen;
         hub.DevicesChanged -= SetDevices;
         hub.Tracked -= Track;
         hub.Fired -= Fire;
@@ -62,14 +66,17 @@ public class Shooters : MonoBehaviour
     /// <summary>Fires where the first tracker is aimed, or at the center without one.</summary>
     public void FireTestShot()
     {
+        if (!AcceptsShots) return;
         var shooter = all.FirstOrDefault(s => s.IsTracked);
         Fired?.Invoke(shooter?.ShotNow ?? new Shot(new Vector2(0.5f, 0.5f), Color.white, null));
     }
 
-    private void SetScreen(ohc.uniffi.ScreenInfo loaded)
+    private void SetScreen()
     {
-        screen = loaded;
-        window.Size = OdysseySpace.ScreenSize(loaded);
+        if (Equals(screen, hub.ChosenScreen)) return;
+        screen = hub.ChosenScreen;
+        foreach (var shooter in all) shooter.Forget();
+        if (screen != null) window.Size = OdysseySpace.ScreenSize(screen);
     }
 
     private void SetDevices(ohc.uniffi.Device[] devices)
@@ -101,11 +108,11 @@ public class Shooters : MonoBehaviour
     }
 
     private void Track(ohc.uniffi.Device device, ohc.uniffi.TrackingEvent tracking) =>
-        Find(device)?.Track(tracking, screen);
+        Find(device)?.Track(tracking, hub.ChosenScreen);
 
     private void Fire(ohc.uniffi.Device device, uint impact)
     {
-        if (Find(device)?.ShotAtImpact(impact) is { } shot) Fired?.Invoke(shot);
+        if (AcceptsShots && Find(device)?.ShotAtImpact(impact, hub.ChosenScreen) is { } shot) Fired?.Invoke(shot);
     }
 
     private void SetShotDelay(ohc.uniffi.Device device, ushort delayMs)

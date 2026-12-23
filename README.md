@@ -51,6 +51,8 @@ Scripts are in `Assets/Scripts`, grouped by what they are about:
 - `Shooters/Tracers`: draws the flight of each shot.
 - `Shooters/Flashlights`: gives every tracker its own light at night.
 - `View/WindowCamera` and `View/ScreenWindow`: the camera, and the off-axis projection behind True size.
+- `View/Eye`: the point True size draws from, and how it rests and glides.
+- `View/OpenOnDisplay`: moves the window to the monitor named at launch.
 - `Range/`: the outdoor targets, target modes and day or night lighting.
 - `UI/RangeHud`: all on-screen controls. Each button and its key run the same command.
 
@@ -70,13 +72,17 @@ In True size, a tracer starts below and behind the sights, taken from the `AimPo
 
 ### True size
 
-The camera moves to where the sight line of the first tracker that sees the screen starts, and the scene is drawn as seen through the real screen. A target at 7 yd has the size of a real one at 7 yd. The screen must be calibrated in Odyssey.
+The scene is drawn as seen through the real screen from the player's eye, taken to be 0.6 m behind the sights on the sight line. A target at 7 yd has the size of a real one at 7 yd from the sights. A qualification target nearer than the screen is held just behind it. Turning the gun to aim elsewhere leaves the view still. The view rests while the eye stays within 4 cm per meter to the screen, then glides after it. It moves only while the aim is on the screen or within half a screen of it, returns to the center 5 seconds after the aim leaves, and holds still in the middle for two or more trackers. The screen must be calibrated in Odyssey. With Odyssey Desktop 0.7.5 or older, the view and the tracers follow the tracker's own direction and ignore its zero.
+
+### Screens
+
+The game plays on one calibrated screen and treats a tracker aimed at another screen as not aimed at the screen. It takes the screen from the `--odyssey-screen <id>` argument (0 to 5). Without the argument it takes the screen chosen before or the only calibrated one, and asks the player when it has neither. It stays on a screen for as long as that screen is calibrated. The `--odyssey-display <name>` argument opens the window on the monitor with that connector name (Linux) or GDI device name (Windows).
 
 ## Development tips
 
 - Input actions are defined in `Assets/Input Actions/AppControls.inputactions`.
 - Scenes are configured in `ProjectSettings/EditorBuildSettings.asset`.
 - The period key fires a test shot without hardware.
-- `Assets/Tests` covers the projection, the coordinate conversions, the tracer path and the shot timing. The "Run Unity tests" command runs them.
+- `Assets/Tests` covers the projection, the coordinate conversions, the tracer path, the shot timing, the screen selection and the shot filtering. The "Run Unity tests" command runs them.
 - The outdoor terrain, its textures and the sky are in `Assets/Terrain`. The textures and the sky are CC0 assets from Poly Haven.
 - To test with simulated trackers, run a hub built with the `sim` feature with `--sim --no-discovery --temp-config`.
