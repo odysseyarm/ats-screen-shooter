@@ -1,0 +1,132 @@
+name: Release
+
+# Tests the game and builds it for Windows and Linux. A tag "v" + bundleVersion, such as v5.1.2,
+# also publishes the builds as a GitHub release.
+#
+# Unity signs in with the secrets UNITY_EMAIL and UNITY_PASSWORD. A Personal license has few seats,
+# and a job that is stopped halfway keeps its seat. So the jobs run one at a time, and a newer run
+# does not cancel an older one.
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: read
+
+# game-ci reads every variable that starts with GAME_CI_ as one of its options, so this one doesn't.
+env:
+  CLI_VERSION: v0.1.86
+
+jobs:
+  test:
+    # Pull requests from forks can't read the secrets.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      # For the test results on the commit.
+      checks: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: true
+      - name: Read the version
+        id: version
+        run: |
+          version=$(sed -n 's/^  bundleVersion: //p' ProjectSettings/ProjectSettings.asset)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::$GITHUB_REF_NAME does not match bundleVersion $version in ProjectSettings.asset"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.CLI_VERSION }}
+          testMode: editmode
+
+  build:
+    needs: test
+    strategy:
+      max-parallel: 1
+      matrix:
+        include:
+          - platform: windows-x86_64
+            target: StandaloneWindows64
+            program: screen-shooter-demo.exe
+          - platform: linux-x86_64
+            target: StandaloneLinux64
+            program: screen-shooter-demo.x86_64
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: true
+      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.CLI_VERSION }}
+          targetPlatform: ${{ matrix.target }}
+          buildName: screen-shooter-demo
+          versioning: None
+      - name: Package
+        env:
+          VERSION: ${{ needs.test.outputs.version }}
+          PLATFORM: ${{ matrix.platform }}
+          PROGRAM: ${{ matrix.program }}
+        working-directory: build/${{ matrix.target }}
+        run: |
+          # The container builds as root.
+          sudo chown -R "$USER" .
+          rm -rf ./*_ButDontShipItWithYourGame ./*_DoNotShip
+          chmod +x "$PROGRAM"
+          # Odyssey Desktop reads this when it installs the game.
+          cat > odyssey-game.json <<EOF
+          {
+            "schema": 1,
+            "id": "ats-screen-shooter",
+            "name": "ATS Screen Shooter",
+            "version": "$VERSION",
+            "platform": "$PLATFORM",
+            "program": "$PROGRAM"
+          }
+          EOF
+          zip -qrX "$GITHUB_WORKSPACE/ats-screen-shooter-$VERSION-$PLATFORM.zip" .
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ats-screen-shooter-${{ matrix.platform }}
+          path: ats-screen-shooter-*.zip
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.test.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --generate-notes \
+            "ats-screen-shooter-$VERSION-windows-x86_64.zip" "ats-screen-shooter-$VERSION-linux-x86_64.zip"
