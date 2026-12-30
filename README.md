@@ -19,6 +19,16 @@ Unity -batchmode -nographics -quit -projectPath . -buildWindows64Player Builds/A
 Unity -batchmode -nographics -runTests -projectPath . -testResults results.xml -testPlatform EditMode
 ```
 
+### Releases
+
+The [Release workflow](.github/workflows/release.yml) tests the game and builds it for Windows and Linux on every pull request. To publish a version:
+
+1. Set `bundleVersion` in `ProjectSettings/ProjectSettings.asset` and merge it to `main`.
+2. Push the tag `v<bundleVersion>`, such as `v5.1.2`, on that commit. The workflow publishes both zip files as a GitHub release.
+3. Update the entry of the game in Odyssey's [games list](https://github.com/odysseyarm/odyssey/blob/master/docs/development/releases.md), so that Odyssey Desktop offers the new version.
+
+Unity signs in with the repository secrets `UNITY_EMAIL` and `UNITY_PASSWORD`. The account needs a password of its own, not a Google or Apple login, and two-factor authentication must be off. If a job was cancelled and the next one finds no free seat, release the old seat at [id.unity.com](https://id.unity.com).
+
 ### Linux graphics API
 
 As of Unity 6000.7.1f1, the Linux Editor leaks memory on Vulkan. Start it with `-force-glcore` to use OpenGL instead. In Unity Hub, add this to the command line arguments of the project.
