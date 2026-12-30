@@ -19,7 +19,6 @@ public class HubConnection : MonoBehaviour
     private const float ScreenPollSeconds = 1f;
     private const uint GrpcNotFound = 5;
     private const uint GrpcFailedPrecondition = 9;
-    private const uint GrpcUnimplemented = 12;
 
     // Bore 6.35 cm above the tracker: Odyssey Desktop's default sight offset.
     private static readonly ohc.uniffi.Vector3f32 SightOffset = new(0f, -0.0635f, 0f);
@@ -194,11 +193,12 @@ public class HubConnection : MonoBehaviour
         {
             try
             {
-                await hub.Rezero(device, ScreenCenter, aimed);
+                await hub.Zero(device, translation: null, ScreenCenter, aimed);
             }
             // Fallback for users of old software. You don't need this in your own game.
-            // Odyssey Desktop 0.7.5 and older have no Rezero, and their Zero replaces the sight offset.
-            catch (ohc.uniffi.ClientException.RpcFailure failure) when (failure.source.Code() == GrpcUnimplemented)
+            // Odyssey Desktop 0.7.5 and older can't keep the sight offset, so they need one.
+            catch (ohc.uniffi.ClientException.RpcFailure failure)
+                when (failure.source.Reason() == ohc.uniffi.FailureReason.DesktopTooOld)
             {
                 await hub.Zero(device, SightOffset, ScreenCenter);
             }
